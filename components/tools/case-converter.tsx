@@ -2,84 +2,77 @@
 
 import { useState } from "react"
 import { Copy, Trash2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 
-type CaseType = 'lower' | 'upper' | 'camel' | 'pascal' | 'snake' | 'kebab' | 'title'
+type CaseType = "lower" | "upper" | "title" | "camel" | "pascal" | "snake" | "kebab"
+
+function convert(text: string, type: CaseType): string {
+  switch (type) {
+    case "lower": return text.toLowerCase()
+    case "upper": return text.toUpperCase()
+    case "title": return text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase())
+    case "camel": return text.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_, c) => c.toUpperCase())
+    case "pascal": {
+      const camel = text.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_, c) => c.toUpperCase())
+      return camel.charAt(0).toUpperCase() + camel.slice(1)
+    }
+    case "snake": return text.toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, "")
+    case "kebab": return text.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")
+    default: return text
+  }
+}
+
+const CASES: { type: CaseType; label: string }[] = [
+  { type: "lower", label: "lowercase" },
+  { type: "upper", label: "UPPERCASE" },
+  { type: "title", label: "Title Case" },
+  { type: "camel", label: "camelCase" },
+  { type: "pascal", label: "PascalCase" },
+  { type: "snake", label: "snake_case" },
+  { type: "kebab", label: "kebab-case" },
+]
 
 export function CaseConverter() {
-  const [input, setInput] = useState("")
+  const [text, setText] = useState("")
 
-  const toCamelCase = (str: string) => {
-    return str.replace(/(?:^\w|[A-Z]|\b\w)/g, (word, index) => {
-      return index === 0 ? word.toLowerCase() : word.toUpperCase()
-    }).replace(/\s+/g, '')
-  }
-
-  const toPascalCase = (str: string) => {
-    return str.replace(/(?:^\w|[A-Z]|\b\w)/g, word => word.toUpperCase()).replace(/\s+/g, '')
-  }
-
-  const toTitleCase = (str: string) => {
-    return str.toLowerCase().replace(/\b\w/g, s => s.toUpperCase())
-  }
-
-  const convertCase = (type: CaseType) => {
-    if (!input) return
-
-    let converted = input
-    switch (type) {
-      case 'lower': converted = input.toLowerCase(); break;
-      case 'upper': converted = input.toUpperCase(); break;
-      case 'snake': converted = input.toLowerCase().replace(/\s+/g, '_'); break;
-      case 'kebab': converted = input.toLowerCase().replace(/\s+/g, '-'); break;
-      case 'camel': converted = toCamelCase(input); break;
-      case 'pascal': converted = toPascalCase(input); break;
-      case 'title': converted = toTitleCase(input); break;
-    }
-    
-    setInput(converted)
+  const handleConvert = (type: CaseType) => {
+    if (!text) return
+    setText(convert(text, type))
   }
 
   const handleCopy = async () => {
-    if (!input) return
-    await navigator.clipboard.writeText(input)
-    toast("Copied to clipboard")
+    if (!text) return
+    try { await navigator.clipboard.writeText(text); toast.success("Copied!") }
+    catch { toast.error("Failed to copy.") }
   }
 
   return (
     <div className="flex flex-col h-full min-h-[500px]">
-      <div className="flex flex-wrap items-center gap-2 p-4 border-b bg-muted/40">
-        <Button variant="secondary" size="sm" onClick={() => convertCase('lower')}>lowercase</Button>
-        <Button variant="secondary" size="sm" onClick={() => convertCase('upper')}>UPPERCASE</Button>
-        <Button variant="secondary" size="sm" onClick={() => convertCase('title')}>Title Case</Button>
-        <Button variant="secondary" size="sm" onClick={() => convertCase('camel')}>camelCase</Button>
-        <Button variant="secondary" size="sm" onClick={() => convertCase('pascal')}>PascalCase</Button>
-        <Button variant="secondary" size="sm" onClick={() => convertCase('snake')}>snake_case</Button>
-        <Button variant="secondary" size="sm" onClick={() => convertCase('kebab')}>kebab-case</Button>
+      <div className="flex flex-wrap gap-2 p-4 border-b bg-muted/40">
+        {CASES.map(({ type, label }) => (
+          <button
+            key={type}
+            onClick={() => handleConvert(type)}
+            className="px-3 py-1.5 rounded-lg border border-input bg-background text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors"
+          >
+            {label}
+          </button>
+        ))}
       </div>
-      
       <div className="flex items-center justify-between p-2 px-4 border-b">
-        <Button variant="ghost" size="sm" onClick={() => setInput("")}>
-          <Trash2 className="h-4 w-4 mr-2" />
-          Clear
-        </Button>
-        <Button variant="ghost" size="sm" onClick={handleCopy} disabled={!input}>
-          <Copy className="h-4 w-4 mr-2" />
-          Copy
-        </Button>
+        <button onClick={() => setText("")} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
+          <Trash2 className="h-4 w-4" /> Clear
+        </button>
+        <button onClick={handleCopy} disabled={!text} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors disabled:opacity-40">
+          <Copy className="h-4 w-4" /> Copy
+        </button>
       </div>
-
-      <div className="flex-1 flex flex-col bg-muted/10">
-        <Textarea
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type or paste your text here, then use the buttons above to convert the case..."
-          className="flex-1 rounded-none border-0 focus-visible:ring-0 resize-none p-6 text-base"
-        />
-      </div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Type or paste text, then click a conversion button above..."
+        className="flex-1 resize-none p-6 text-base bg-muted/10 focus:outline-none"
+      />
     </div>
   )
 }

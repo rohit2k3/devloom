@@ -1,83 +1,93 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useCallback, useEffect } from "react"
 import { Copy, RefreshCw } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
+
+const LOREM_SENTENCES = [
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+  "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+  "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio.",
+  "Nullam varius, turpis et commodo pharetra, est eros bibendum elit.",
+  "Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula.",
+  "Donec lobortis risus a elit. Etiam tempor, ligula eu tempor congue.",
+  "Maecenas fermentum consequat mi. Donec fermentum pellentesque malesuada.",
+  "Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum.",
+  "Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi.",
+]
+
+function buildLorem(count: number): string {
+  const paras: string[] = []
+  for (let p = 0; p < count; p++) {
+    const numSentences = Math.floor(Math.random() * 4) + 3
+    const sentences: string[] = []
+    for (let s = 0; s < numSentences; s++) {
+      sentences.push(LOREM_SENTENCES[Math.floor(Math.random() * LOREM_SENTENCES.length)])
+    }
+    paras.push(sentences.join(" "))
+  }
+  return paras.join("\n\n")
+}
 
 export function LoremIpsumGenerator() {
   const [paragraphs, setParagraphs] = useState(3)
-  const [output, setOutput] = useState("")
+  const [output, setOutput] = useState(() => buildLorem(3))
 
-  const loremBase = [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-    "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio.",
-    "Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.",
-    "Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula.",
-    "Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam.",
-    "Maecenas fermentum consequat mi. Donec fermentum. Pellentesque malesuada nulla a mi."
-  ]
-
-  const generateLorem = () => {
-    let result = []
-    for (let p = 0; p < paragraphs; p++) {
-      let para = []
-      const sentences = Math.floor(Math.random() * 5) + 3 // 3 to 7 sentences
-      for (let s = 0; s < sentences; s++) {
-        para.push(loremBase[Math.floor(Math.random() * loremBase.length)])
-      }
-      result.push(para.join(" "))
-    }
-    setOutput(result.join("\n\n"))
+  const handleGenerate = () => {
+    setOutput(buildLorem(paragraphs))
   }
-
-  // Generate on mount
-  useState(() => {
-    generateLorem()
-  })
 
   const handleCopy = async () => {
     if (!output) return
-    await navigator.clipboard.writeText(output)
-    toast("Copied to clipboard")
+    try {
+      await navigator.clipboard.writeText(output)
+      toast.success("Copied to clipboard!")
+    } catch {
+      toast.error("Failed to copy.")
+    }
   }
 
   return (
     <div className="flex flex-col h-full min-h-[500px]">
-      <div className="flex flex-col sm:flex-row items-center justify-between p-4 border-b bg-muted/40 gap-4">
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <label className="text-sm font-medium">Paragraphs:</label>
-          <input 
-            type="number" 
-            min="1" 
-            max="50" 
-            value={paragraphs} 
-            onChange={(e) => setParagraphs(parseInt(e.target.value) || 1)}
-            className="w-20 border rounded p-1 text-sm bg-background"
+      {/* Toolbar */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 border-b bg-muted/40">
+        <div className="flex items-center gap-3">
+          <label htmlFor="para-count" className="text-sm font-semibold whitespace-nowrap">
+            Paragraphs:
+          </label>
+          <input
+            id="para-count"
+            type="number"
+            min={1}
+            max={50}
+            value={paragraphs}
+            onChange={(e) => setParagraphs(Math.max(1, Math.min(50, Number(e.target.value) || 1)))}
+            className="w-20 rounded-lg border border-input bg-background px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
           />
-          <Button onClick={generateLorem} size="sm">
-            <RefreshCw className="h-4 w-4 mr-2" />
+          <button
+            onClick={handleGenerate}
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
             Generate
-          </Button>
+          </button>
         </div>
-        <Button variant="secondary" onClick={handleCopy} className="w-full sm:w-auto">
-          <Copy className="h-4 w-4 mr-2" />
+        <button
+          onClick={handleCopy}
+          disabled={!output}
+          className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-4 py-2 text-sm font-semibold hover:bg-accent transition-colors disabled:opacity-40"
+        >
+          <Copy className="h-3.5 w-3.5" />
           Copy Output
-        </Button>
+        </button>
       </div>
 
-      <div className="flex-1 flex flex-col bg-muted/10">
-        <Textarea
-          value={output}
-          readOnly
-          className="flex-1 rounded-none border-0 focus-visible:ring-0 resize-none p-6 text-base bg-transparent"
-        />
+      {/* Output */}
+      <div className="flex-1 overflow-auto p-6 bg-muted/10">
+        <p className="text-base leading-7 whitespace-pre-wrap select-all">{output}</p>
       </div>
     </div>
   )

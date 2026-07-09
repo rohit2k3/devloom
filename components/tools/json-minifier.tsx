@@ -2,9 +2,6 @@
 
 import { useState } from "react"
 import { Copy, Trash2, Download } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
 
 export function JsonMinifier() {
@@ -12,12 +9,10 @@ export function JsonMinifier() {
   const [output, setOutput] = useState("")
   const [error, setError] = useState<string | null>(null)
 
-  const minifyJson = () => {
-    if (!input.trim()) return
+  const handleMinify = () => {
+    if (!input.trim()) { setError("Please enter some JSON."); return }
     try {
-      const parsed = JSON.parse(input)
-      const minified = JSON.stringify(parsed)
-      setOutput(minified)
+      setOutput(JSON.stringify(JSON.parse(input)))
       setError(null)
     } catch (err: any) {
       setError(`Invalid JSON: ${err.message}`)
@@ -27,71 +22,45 @@ export function JsonMinifier() {
 
   const handleCopy = async () => {
     if (!output) return
-    await navigator.clipboard.writeText(output)
-    toast("Copied to clipboard")
-  }
-
-  const handleClear = () => {
-    setInput("")
-    setOutput("")
-    setError(null)
+    try { await navigator.clipboard.writeText(output); toast.success("Copied!") }
+    catch { toast.error("Failed to copy.") }
   }
 
   const handleDownload = () => {
     if (!output) return
-    const blob = new Blob([output], { type: "application/json" })
-    const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
-    a.href = url
+    a.href = URL.createObjectURL(new Blob([output], { type: "application/json" }))
     a.download = "minified.json"
     a.click()
-    URL.revokeObjectURL(url)
   }
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between p-4 border-b bg-muted/40">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 border-b bg-muted/40">
         <div className="flex gap-2">
-          <Button onClick={minifyJson}>Minify JSON</Button>
-          <Button variant="outline" onClick={handleClear}>
-            <Trash2 className="h-4 w-4 mr-2" />
-            Clear
-          </Button>
+          <button onClick={handleMinify} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">Minify JSON</button>
+          <button onClick={() => { setInput(""); setOutput(""); setError(null) }} className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent transition-colors">
+            <Trash2 className="h-4 w-4" /> Clear
+          </button>
         </div>
         <div className="flex gap-2">
-          <Button variant="secondary" onClick={handleCopy} disabled={!output}>
-            <Copy className="h-4 w-4 mr-2" />
-            Copy
-          </Button>
-          <Button variant="secondary" onClick={handleDownload} disabled={!output}>
-            <Download className="h-4 w-4 mr-2" />
-            Download
-          </Button>
+          <button onClick={handleCopy} disabled={!output} className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent transition-colors disabled:opacity-40">
+            <Copy className="h-4 w-4" /> Copy
+          </button>
+          <button onClick={handleDownload} disabled={!output} className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent transition-colors disabled:opacity-40">
+            <Download className="h-4 w-4" /> Download
+          </button>
         </div>
       </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
         <div className="flex flex-col border-r">
-          <div className="p-2 border-b bg-muted/20 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-            Input
-          </div>
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Paste your JSON here..."
-            className="flex-1 rounded-none border-0 focus-visible:ring-0 resize-none p-4 font-mono text-sm"
-          />
+          <div className="p-2 border-b bg-muted/20 text-xs font-medium text-muted-foreground uppercase tracking-wider">Input</div>
+          <textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste your JSON here..." className="flex-1 resize-none p-4 font-mono text-sm bg-transparent focus:outline-none" />
         </div>
         <div className="flex flex-col bg-muted/10">
-          <div className="p-2 border-b bg-muted/20 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-            Output
-          </div>
-          <div className="flex-1 p-4 relative overflow-auto break-all">
-            {error ? (
-              <div className="text-destructive font-mono text-sm">{error}</div>
-            ) : (
-              <div className="font-mono text-sm">{output}</div>
-            )}
+          <div className="p-2 border-b bg-muted/20 text-xs font-medium text-muted-foreground uppercase tracking-wider">Minified Output</div>
+          <div className="flex-1 p-4 overflow-auto">
+            {error ? <div className="text-destructive font-mono text-sm">{error}</div> : <div className="font-mono text-sm break-all">{output}</div>}
           </div>
         </div>
       </div>
