@@ -5,8 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Wrench } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Categories - Developer Tools Directory",
-  description: "Browse all free developer tools by category.",
+  title: "Tool Categories",
+  description: "Browse all free developer tools by category. Find utilities for JSON formatting, CSS, HTML, Database schemas, text generation, and more.",
+  keywords: ["developer tools categories", "json tools", "css tools", "html tools", "database tools", "utility categories"],
+  openGraph: {
+    title: "Tool Categories - DevLoom",
+    description: "Browse all free developer tools by category. Find utilities for JSON formatting, CSS, HTML, Database schemas, text generation, and more.",
+    url: "https://devloom.xyz/categories",
+  }
 }
 
 export default function CategoriesIndexPage() {

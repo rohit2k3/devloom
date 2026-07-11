@@ -48,8 +48,14 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   const tool = getToolBySlug(slug)
   if (!tool) return { title: "Tool Not Found" }
   return {
-    title: `${tool.name} - Free Online Developer Tool`,
+    title: `${tool.name} - Free Online Tool`,
     description: tool.description,
+    keywords: [tool.name.toLowerCase(), `free ${tool.name.toLowerCase()}`, "online tool", "developer tools", tool.category.toLowerCase(), "devloom"],
+    openGraph: {
+      title: `${tool.name} - Free Online Tool | DevLoom`,
+      description: tool.description,
+      url: `https://devloom.xyz/tools/${slug}`,
+    }
   }
 }
 

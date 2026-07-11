@@ -21,8 +21,14 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   }
 
   return {
-    title: `${actualCategory} - Developer Tools Directory`,
+    title: `${actualCategory} Tools`,
     description: `Free online ${actualCategory.toLowerCase()} for developers.`,
+    keywords: [`${actualCategory.toLowerCase()}`, `free ${actualCategory.toLowerCase()}`, `online ${actualCategory.toLowerCase()}`, "developer tools", "devloom"],
+    openGraph: {
+      title: `${actualCategory} Tools - DevLoom`,
+      description: `Free online ${actualCategory.toLowerCase()} for developers.`,
+      url: `https://devloom.xyz/categories/${rawCategory}`,
+    }
   }
 }
 

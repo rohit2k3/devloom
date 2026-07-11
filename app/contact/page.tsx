@@ -1,8 +1,14 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Contact - Developer Tools Directory",
-  description: "Get in touch with the Developer Tools Directory team.",
+  title: "Contact",
+  description: "Get in touch with DevLoom to suggest new tools, report bugs, or just say hello.",
+  keywords: ["contact devloom", "developer tools contact", "suggest a tool", "report a bug"],
+  openGraph: {
+    title: "Contact - DevLoom",
+    description: "Get in touch with DevLoom to suggest new tools, report bugs, or just say hello.",
+    url: "https://devloom.xyz/contact",
+  }
 }
 
 export default function ContactPage() {
