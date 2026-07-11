@@ -9,7 +9,9 @@ export type ToolCategory =
   | "HTML Tools"
   | "Regex Tools"
   | "Date Tools"
-  | "Image Tools";
+  | "Image Tools"
+  | "Database Tools"
+  | "Code Generators";
 
 export interface Tool {
   name: string;
@@ -71,6 +73,14 @@ export const tools: Tool[] = [
 
   // Image / Color Tools
   { name: "Color Picker", slug: "color-picker", description: "Pick colors and convert between HEX, RGB, and HSL.", category: "Image Tools", icon: "Pipette", popular: false },
+
+  // Database Tools
+  { name: "MongoDB Schema Generator", slug: "mongodb-schema-generator", description: "Generate Mongoose schemas from JSON objects.", category: "Database Tools", icon: "Database", popular: true },
+  { name: "Prisma Schema Generator", slug: "prisma-schema-generator", description: "Generate Prisma schemas for PostgreSQL/MySQL from JSON objects.", category: "Database Tools", icon: "DatabaseZap", popular: true },
+  { name: "SQL Table Generator", slug: "sql-schema-generator", description: "Generate standard SQL CREATE TABLE statements from JSON objects.", category: "Database Tools", icon: "TableProperties", popular: true },
+
+  // Code Generators
+  { name: "JSON to Dart Model", slug: "json-to-dart-model", description: "Generate Flutter/Dart models with fromJson and toJson from JSON.", category: "Code Generators", icon: "Code2", popular: true },
 ];
 
 export const getToolBySlug = (slug: string): Tool | undefined => {

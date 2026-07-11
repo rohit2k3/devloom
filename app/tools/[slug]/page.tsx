@@ -32,6 +32,10 @@ import { JavaScriptBeautifier } from "@/components/tools/javascript-beautifier"
 import { RegexTester } from "@/components/tools/regex-tester"
 import { TimestampConverter } from "@/components/tools/timestamp-converter"
 import { ColorPicker } from "@/components/tools/color-picker"
+import { MongodbSchemaGenerator } from "@/components/tools/mongodb-schema-generator"
+import { PrismaSchemaGenerator } from "@/components/tools/prisma-schema-generator"
+import { SqlSchemaGenerator } from "@/components/tools/sql-schema-generator"
+import { JsonToDartModel } from "@/components/tools/json-to-dart-model"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
 
@@ -111,6 +115,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "regex-tester":            ToolRenderer = <RegexTester />; break
     case "timestamp-converter":     ToolRenderer = <TimestampConverter />; break
     case "color-picker":            ToolRenderer = <ColorPicker />; break
+    case "mongodb-schema-generator":ToolRenderer = <MongodbSchemaGenerator />; break
+    case "prisma-schema-generator": ToolRenderer = <PrismaSchemaGenerator />; break
+    case "sql-schema-generator":    ToolRenderer = <SqlSchemaGenerator />; break
+    case "json-to-dart-model":      ToolRenderer = <JsonToDartModel />; break
     default:
       ToolRenderer = (
         <div className="p-12 text-center border border-dashed rounded-xl bg-muted/30">

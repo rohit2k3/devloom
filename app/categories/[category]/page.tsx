@@ -12,28 +12,23 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { category: rawCategory } = await params
   const decodedCategory = decodeURIComponent(rawCategory)
   
-  const isValidCategory = categories.some(
-    c => c.toLowerCase() === decodedCategory.toLowerCase()
+  const actualCategory = categories.find(
+    c => c.toLowerCase().replace(/\s+/g, "-") === decodedCategory.toLowerCase()
   )
 
-  if (!isValidCategory) {
+  if (!actualCategory) {
     return { title: "Category Not Found" }
   }
 
-  // Capitalize properly based on actual category name
-  const actualCategory = categories.find(
-    c => c.toLowerCase() === decodedCategory.toLowerCase()
-  )
-
   return {
     title: `${actualCategory} - Developer Tools Directory`,
-    description: `Free online ${actualCategory?.toLowerCase()} for developers.`,
+    description: `Free online ${actualCategory.toLowerCase()} for developers.`,
   }
 }
 
 export function generateStaticParams() {
   return categories.map((category) => ({
-    category: category.toLowerCase(),
+    category: category.toLowerCase().replace(/\s+/g, "-"),
   }))
 }
 
@@ -42,7 +37,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const decodedCategory = decodeURIComponent(rawCategory)
 
   const actualCategory = categories.find(
-    c => c.toLowerCase() === decodedCategory.toLowerCase()
+    c => c.toLowerCase().replace(/\s+/g, "-") === decodedCategory.toLowerCase()
   )
 
   if (!actualCategory) {

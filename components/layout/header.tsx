@@ -1,12 +1,14 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Wrench, Code2 } from "lucide-react"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -14,26 +16,44 @@ export function Header() {
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center space-x-2">
             <Wrench className="h-6 w-6" />
-            <span className="font-bold inline-block">
+            <span className="flex items-center gap-1.5 transition-all text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 font-semibold border border-emerald-200 dark:border-emerald-800">
+              <Code2 className="h-3.5 w-3.5" />
               DevTools
             </span>
           </Link>
-          
+
           <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
-            <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground px-3 py-1.5 rounded-lg hover:bg-muted">
+            <Link
+              href="/"
+              className={`transition-colors hover:text-foreground/80 px-3 py-1.5 rounded-lg hover:bg-muted ${
+                pathname === "/" || pathname.startsWith("/tools") ? "text-foreground bg-muted/50" : "text-foreground/60"
+              }`}
+            >
               Tools
             </Link>
-            <Link href="/categories" className="transition-colors hover:text-foreground/80 text-foreground/60 px-3 py-1.5 rounded-lg hover:bg-muted">
+            <Link
+              href="/categories"
+              className={`transition-colors hover:text-foreground/80 px-3 py-1.5 rounded-lg hover:bg-muted ${
+                pathname.startsWith("/categories") ? "text-foreground bg-muted/50" : "text-foreground/60"
+              }`}
+            >
               Categories
             </Link>
             <Link
               href="/playground"
-              className="flex items-center gap-1.5 transition-all text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 font-semibold border border-emerald-200 dark:border-emerald-800"
+              className={`flex items-center gap-1.5 transition-all hover:text-foreground/80 px-3 py-1.5 rounded-lg hover:bg-muted ${
+                pathname.startsWith("/playground") ? "text-foreground bg-muted/50" : "text-foreground/60"
+              }`}
             >
               <Code2 className="h-3.5 w-3.5" />
               Playground
             </Link>
-            <Link href="/about" className="transition-colors hover:text-foreground/80 text-foreground/60 px-3 py-1.5 rounded-lg hover:bg-muted">
+            <Link
+              href="/about"
+              className={`transition-colors hover:text-foreground/80 px-3 py-1.5 rounded-lg hover:bg-muted ${
+                pathname.startsWith("/about") ? "text-foreground bg-muted/50" : "text-foreground/60"
+              }`}
+            >
               About
             </Link>
           </nav>
@@ -43,7 +63,7 @@ export function Header() {
           <div className="hidden md:flex items-center">
             <ThemeToggle />
           </div>
-          
+
           <button
             className="flex md:hidden flex-col items-center justify-center w-8 h-8 space-y-1.5 focus:outline-none"
             onClick={() => setIsOpen(!isOpen)}
@@ -60,21 +80,41 @@ export function Header() {
       {isOpen && (
         <div className="md:hidden border-t bg-background">
           <div className="container flex flex-col py-4 px-4 space-y-4">
-            <Link href="/" onClick={() => setIsOpen(false)} className="text-sm font-medium transition-colors hover:text-foreground/80 text-foreground">
+            <Link
+              href="/"
+              onClick={() => setIsOpen(false)}
+              className={`text-sm font-medium transition-colors hover:text-foreground/80 ${
+                pathname === "/" || pathname.startsWith("/tools") ? "text-foreground" : "text-foreground/60"
+              }`}
+            >
               Tools
             </Link>
-            <Link href="/categories" onClick={() => setIsOpen(false)} className="text-sm font-medium transition-colors hover:text-foreground/80 text-foreground/60">
+            <Link
+              href="/categories"
+              onClick={() => setIsOpen(false)}
+              className={`text-sm font-medium transition-colors hover:text-foreground/80 ${
+                pathname.startsWith("/categories") ? "text-foreground" : "text-foreground/60"
+              }`}
+            >
               Categories
             </Link>
             <Link
               href="/playground"
               onClick={() => setIsOpen(false)}
-              className="flex w-fit items-center gap-1.5 text-sm font-semibold transition-all text-emerald-600 dark:text-emerald-400"
+              className={`flex w-fit items-center gap-1.5 text-sm font-semibold transition-all ${
+                pathname.startsWith("/playground") ? "text-emerald-600 dark:text-emerald-400" : "text-foreground/60 hover:text-foreground/80"
+              }`}
             >
               <Code2 className="h-3.5 w-3.5" />
               Playground
             </Link>
-            <Link href="/about" onClick={() => setIsOpen(false)} className="text-sm font-medium transition-colors hover:text-foreground/80 text-foreground/60">
+            <Link
+              href="/about"
+              onClick={() => setIsOpen(false)}
+              className={`text-sm font-medium transition-colors hover:text-foreground/80 ${
+                pathname.startsWith("/about") ? "text-foreground" : "text-foreground/60"
+              }`}
+            >
               About
             </Link>
             <div className="pt-4 border-t flex items-center justify-between mt-2">
