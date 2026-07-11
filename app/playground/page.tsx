@@ -18,17 +18,17 @@ const FEATURES = [
 
 export default function PlaygroundPage() {
   return (
-    <div className="flex flex-col flex-1 bg-[#09090b] text-foreground">
+    <div className="flex flex-col flex-1 bg-background text-foreground">
 
       {/* Minimal Hero section */}
-      <section className="py-16 px-4 md:px-8 border-b border-border/40 bg-gradient-to-b from-background to-[#09090b]">
+      <section className="py-16 px-4 md:px-8 border-b border-border/40 bg-gradient-to-b from-muted/50 to-background">
         <div className="container max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-10">
           <div className="max-w-xl space-y-4">
             <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-primary border border-primary/20 bg-primary/5 px-3 py-1 rounded-full">
               <Code2 className="h-3.5 w-3.5" />
               Code Playground
             </div>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white">
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">
               Run Code Instantly.
             </h1>
             <p className="text-muted-foreground/80 text-lg leading-relaxed">
@@ -42,7 +42,7 @@ export default function PlaygroundPage() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-white">{label}</div>
+                  <div className="text-sm font-semibold text-foreground">{label}</div>
                   <div className="text-[11px] text-muted-foreground mt-1">{desc}</div>
                 </div>
               </div>
@@ -52,9 +52,9 @@ export default function PlaygroundPage() {
       </section>
 
       {/* Main IDE wrapper */}
-      <section className="w-full border-b border-border/40">
+      <section className="w-full border-b border-border/40 bg-muted/20">
         <div className="h-[750px] w-full max-w-[1600px] mx-auto p-4 md:p-8">
-          <div className="h-full rounded-2xl border border-border/40 overflow-hidden shadow-2xl bg-[#0d1117] ring-1 ring-white/10">
+          <div className="h-full rounded-2xl border border-border/40 overflow-hidden shadow-2xl bg-background ring-1 ring-border/50">
             <PlaygroundClient />
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function PlaygroundPage() {
       {/* Sleek Language Grid */}
       <section className="py-16 px-4 md:px-8">
         <div className="container max-w-7xl mx-auto">
-          <h2 className="text-lg font-semibold text-white mb-8 flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-foreground mb-8 flex items-center gap-2">
             <Globe className="w-5 h-5 text-muted-foreground" />
             Supported Environments
           </h2>
@@ -74,7 +74,7 @@ export default function PlaygroundPage() {
                   <lang.icon className="w-4 h-4 transition-transform group-hover:scale-110" style={{ color: lang.color }} />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-white/90">{lang.name}</div>
+                  <div className="text-xs font-semibold text-foreground/90">{lang.name}</div>
                   <div className="text-[10px] text-muted-foreground/60">{lang.pistonVersion}</div>
                 </div>
               </div>

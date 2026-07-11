@@ -7,6 +7,7 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 import { toPng } from "html-to-image"
+import { useTheme } from "next-themes"
 import Editor from "@monaco-editor/react"
 import { Language, LANGUAGES } from "@/data/languages"
 
@@ -59,6 +60,7 @@ export default function PlaygroundClient() {
   const [running, setRunning] = useState(false)
   const [showStdin, setShowStdin] = useState(false)
   const [activeTab, setActiveTab] = useState<"output" | "error">("output")
+  const { resolvedTheme } = useTheme()
 
   const editorRef = useRef<HTMLDivElement>(null);
   const outputRef = useRef<HTMLDivElement>(null);
@@ -100,7 +102,8 @@ export default function PlaygroundClient() {
   const handleSnapshot = async (ref: React.RefObject<HTMLDivElement | null>, name: string) => {
     if (!ref.current) return;
     try {
-      const dataUrl = await toPng(ref.current, { cacheBust: true, backgroundColor: "#0d1117" });
+      const bgColor = resolvedTheme === "dark" ? "#0d1117" : "#ffffff";
+      const dataUrl = await toPng(ref.current, { cacheBust: true, backgroundColor: bgColor });
       const link = document.createElement("a");
       link.download = `${name}-${selectedLang.name.toLowerCase()}.png`;
       link.href = dataUrl;
@@ -234,25 +237,25 @@ export default function PlaygroundClient() {
       </div>
 
       {/* ── Main Content ── */}
-      <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden bg-[#0d1117]">
+      <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden bg-background">
 
         {/* Editor Panel */}
         <div
           ref={editorRef}
-          className="flex flex-col flex-1 min-w-0 min-h-0 border-r border-white/10"
+          className="flex flex-col flex-1 min-w-0 min-h-0 border-r border-border"
         >
-          <div className="flex items-center justify-between px-4 py-2 border-b bg-[#161b22] shrink-0">
+          <div className="flex items-center justify-between px-4 py-2 border-b bg-muted/40 shrink-0">
             <div className="flex items-center gap-2">
               <div className="flex gap-1.5 mr-2">
                 <div className="w-3 h-3 rounded-full bg-red-500/80" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
                 <div className="w-3 h-3 rounded-full bg-green-500/80" />
               </div>
-              <span className="text-xs font-medium text-[#8b949e]">main.{selectedLang.extension}</span>
+              <span className="text-xs font-medium text-muted-foreground">main.{selectedLang.extension}</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs text-[#8b949e]">{code.split("\n").length} lines</span>
-              <button onClick={() => handleSnapshot(editorRef, "code")} className="text-[#8b949e] hover:text-white transition-colors" title="Snapshot Code">
+              <span className="text-xs text-muted-foreground">{code.split("\n").length} lines</span>
+              <button onClick={() => handleSnapshot(editorRef, "code")} className="text-muted-foreground hover:text-foreground transition-colors" title="Snapshot Code">
                 <Camera className="w-4 h-4" />
               </button>
             </div>
@@ -271,7 +274,7 @@ export default function PlaygroundClient() {
             </div>
           )}
 
-          <div className="flex-1 relative bg-[#0d1117] min-h-[300px]">
+          <div className="flex-1 relative bg-background min-h-[300px]">
             <Editor
               height="100%"
               language={
@@ -279,7 +282,7 @@ export default function PlaygroundClient() {
                   selectedLang.pistonLanguage === "rscript" ? "r" :
                     selectedLang.pistonLanguage
               }
-              theme="vs-dark"
+              theme={resolvedTheme === "dark" ? "vs-dark" : "light"}
               value={code}
               onChange={(value) => setCode(value || "")}
               options={{
@@ -300,7 +303,7 @@ export default function PlaygroundClient() {
           ref={outputRef}
           className="flex flex-col w-full lg:w-[45%] shrink-0 min-h-[300px] lg:min-h-0"
         >
-          <div className="flex items-center gap-1 p-2 border-b border-white/10 shrink-0 bg-[#161b22]">
+          <div className="flex items-center gap-1 p-2 border-b border-border shrink-0 bg-muted/40">
             <div className="flex gap-1.5 px-3">
               <div className="w-3 h-3 rounded-full bg-red-500/80" />
               <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
@@ -308,7 +311,7 @@ export default function PlaygroundClient() {
             </div>
             <button
               onClick={() => setActiveTab("output")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-colors ${activeTab === "output" ? "bg-muted/20 text-white" : "text-[#8b949e] hover:text-white"}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-colors ${activeTab === "output" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               <Terminal className="h-3.5 w-3.5" />
               Output
@@ -316,7 +319,7 @@ export default function PlaygroundClient() {
             </button>
             <button
               onClick={() => setActiveTab("error")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-colors ${activeTab === "error" ? "bg-muted/20 text-white" : "text-[#8b949e] hover:text-white"}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-colors ${activeTab === "error" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               <XCircle className="h-3.5 w-3.5" />
               Errors
@@ -324,17 +327,17 @@ export default function PlaygroundClient() {
             </button>
 
             <div className="ml-auto flex items-center gap-3 pr-2">
-              <button onClick={() => handleSnapshot(outputRef, "output")} className="text-[#8b949e] hover:text-white transition-colors mr-2" title="Snapshot Output">
+              <button onClick={() => handleSnapshot(outputRef, "output")} className="text-muted-foreground hover:text-foreground transition-colors mr-2" title="Snapshot Output">
                 <Camera className="w-4 h-4" />
               </button>
               {result && (
                 <>
                   {isSuccess ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : <XCircle className="h-4 w-4 text-red-500" />}
-                  <span className="flex items-center gap-1 text-xs text-[#8b949e]">
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
                     {result.time}ms
                   </span>
-                  <span className={`text-xs font-mono px-1.5 py-0.5 rounded ${isSuccess ? "bg-emerald-900/40 text-emerald-400" : "bg-red-900/40 text-red-400"}`}>
+                  <span className={`text-xs font-mono px-1.5 py-0.5 rounded ${isSuccess ? "bg-emerald-900/40 text-emerald-600 dark:text-emerald-400" : "bg-red-900/40 text-red-600 dark:text-red-400"}`}>
                     exit {result.exitCode}
                   </span>
                 </>
@@ -342,15 +345,15 @@ export default function PlaygroundClient() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-auto p-4 font-mono text-sm leading-relaxed">
+          <div className="flex-1 overflow-auto p-4 font-mono text-sm leading-relaxed bg-background">
             {!result && !running && (
               <div className="flex flex-col items-center justify-center h-full text-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center">
-                  <Play className="h-5 w-5 text-[#8b949e]" />
+                <div className="w-12 h-12 rounded-full bg-foreground/5 flex items-center justify-center">
+                  <Play className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <div className="text-[#8b949e] text-sm">
+                <div className="text-muted-foreground text-sm">
                   <p className="font-medium">Press Run to execute</p>
-                  <p className="text-xs mt-1 opacity-60">Or use <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-xs">Ctrl+Enter</kbd></p>
+                  <p className="text-xs mt-1 opacity-60">Or use <kbd className="px-1.5 py-0.5 rounded bg-foreground/10 text-xs">Ctrl+Enter</kbd></p>
                 </div>
               </div>
             )}
@@ -358,19 +361,19 @@ export default function PlaygroundClient() {
             {running && (
               <div className="flex flex-col items-center justify-center h-full gap-3">
                 <Loader2 className="h-8 w-8 text-emerald-500 animate-spin" />
-                <p className="text-[#8b949e] text-sm">Running {selectedLang.name} code...</p>
+                <p className="text-muted-foreground text-sm">Running {selectedLang.name} code...</p>
               </div>
             )}
 
             {result && !running && (
               <div>
                 {activeTab === "output" && (
-                  <pre className="whitespace-pre-wrap text-[#e6edf3]">
-                    {result.stdout || <span className="text-[#8b949e] italic">No output</span>}
+                  <pre className="whitespace-pre-wrap text-foreground">
+                    {result.stdout || <span className="text-muted-foreground italic">No output</span>}
                   </pre>
                 )}
                 {activeTab === "error" && (
-                  <pre className={`whitespace-pre-wrap ${result.stderr ? "text-red-400" : "text-[#8b949e] italic"}`}>
+                  <pre className={`whitespace-pre-wrap ${result.stderr ? "text-red-600 dark:text-red-400" : "text-muted-foreground italic"}`}>
                     {result.stderr || "No errors"}
                   </pre>
                 )}
