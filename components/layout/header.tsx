@@ -1,19 +1,25 @@
+"use client"
+
 import Link from "next/link"
+import { useState } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Wrench, Code2 } from "lucide-react"
 
 export function Header() {
+  const [isOpen, setIsOpen] = useState(false)
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center px-4 md:px-8 max-w-7xl mx-auto">
-        <div className="mr-4 flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+      <div className="container flex h-14 items-center justify-between px-4 md:px-8 max-w-7xl mx-auto">
+        <div className="flex items-center gap-6">
+          <Link href="/" className="flex items-center space-x-2">
             <Wrench className="h-6 w-6" />
-            <span className="hidden font-bold sm:inline-block">
+            <span className="font-bold inline-block">
               DevTools
             </span>
           </Link>
-          <nav className="flex items-center space-x-1 text-sm font-medium">
+          
+          <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
             <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground px-3 py-1.5 rounded-lg hover:bg-muted">
               Tools
             </Link>
@@ -32,12 +38,52 @@ export function Header() {
             </Link>
           </nav>
         </div>
-        <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center">
+
+        <div className="flex items-center gap-2">
+          <div className="hidden md:flex items-center">
             <ThemeToggle />
-          </nav>
+          </div>
+          
+          <button
+            className="flex md:hidden flex-col items-center justify-center w-8 h-8 space-y-1.5 focus:outline-none"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+          >
+            <span className={`block w-6 h-0.5 bg-foreground transition-transform duration-300 ease-in-out origin-center ${isOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+            <span className={`block w-6 h-0.5 bg-foreground transition-opacity duration-300 ease-in-out ${isOpen ? 'opacity-0' : 'opacity-100'}`}></span>
+            <span className={`block w-6 h-0.5 bg-foreground transition-transform duration-300 ease-in-out origin-center ${isOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+          </button>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div className="md:hidden border-t bg-background">
+          <div className="container flex flex-col py-4 px-4 space-y-4">
+            <Link href="/" onClick={() => setIsOpen(false)} className="text-sm font-medium transition-colors hover:text-foreground/80 text-foreground">
+              Tools
+            </Link>
+            <Link href="/categories" onClick={() => setIsOpen(false)} className="text-sm font-medium transition-colors hover:text-foreground/80 text-foreground/60">
+              Categories
+            </Link>
+            <Link
+              href="/playground"
+              onClick={() => setIsOpen(false)}
+              className="flex w-fit items-center gap-1.5 text-sm font-semibold transition-all text-emerald-600 dark:text-emerald-400"
+            >
+              <Code2 className="h-3.5 w-3.5" />
+              Playground
+            </Link>
+            <Link href="/about" onClick={() => setIsOpen(false)} className="text-sm font-medium transition-colors hover:text-foreground/80 text-foreground/60">
+              About
+            </Link>
+            <div className="pt-4 border-t flex items-center justify-between mt-2">
+              <span className="text-sm font-medium text-foreground/60">Theme</span>
+              <ThemeToggle />
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   )
 }
