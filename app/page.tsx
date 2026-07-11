@@ -1,5 +1,16 @@
 import { tools } from "@/data/tools"
 import { ToolsFeed } from "@/components/tools-feed"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "DevLoom - Free Developer Tools Directory",
+  description: "A comprehensive collection of free online tools for developers. Utilities for JSON, HTML, CSS, SQL, text manipulation, code generation, and more.",
+  openGraph: {
+    title: "DevLoom - Free Developer Tools Directory",
+    description: "A comprehensive collection of free online tools for developers. Utilities for JSON, HTML, CSS, SQL, text manipulation, code generation, and more.",
+    url: "https://devloom.xyz",
+  }
+}
 
 export default function Home() {
   return (

@@ -4,9 +4,15 @@ import PlaygroundClient from "@/components/playground/playground-client"
 import { LANGUAGES } from "@/data/languages"
 
 export const metadata: Metadata = {
-  title: "Code Playground - Run Code Online | DevTools",
+  title: "Code Playground - Run Code Online",
   description:
     "Free online code playground. Run Python, JavaScript, TypeScript, Java, C++, Go, Rust, PHP, Ruby, Kotlin, and more directly in your browser. No setup required.",
+  keywords: ["online compiler", "code playground", "run code online", "javascript compiler", "python compiler", "online ide"],
+  openGraph: {
+    title: "Code Playground - Run Code Online",
+    description: "Free online code playground. Run Python, JavaScript, TypeScript, Java, C++, Go, Rust, PHP, Ruby, Kotlin, and more directly in your browser.",
+    url: "https://devloom.xyz/playground",
+  }
 }
 
 const FEATURES = [

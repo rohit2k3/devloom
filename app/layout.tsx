@@ -16,8 +16,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Developer Tools Directory",
-  description: "Fast, simple, and powerful online tools for developers.",
+  metadataBase: new URL("https://devloom.xyz"),
+  title: {
+    template: "%s | DevLoom",
+    default: "DevLoom - Free Developer Tools Directory",
+  },
+  description: "Fast, simple, and powerful online tools for developers. Free utilities for JSON, encoding, text manipulation, code generation, and database schemas.",
+  keywords: ["developer tools", "online tools", "json formatter", "regex tester", "free dev utilities", "code playground", "Rohit Sharma"],
+  authors: [{ name: "Rohit Sharma", url: "https://devloom.xyz" }],
+  creator: "Rohit Sharma",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://devloom.xyz",
+    title: "DevLoom - Free Developer Tools Directory",
+    description: "Fast, simple, and powerful online tools for developers. Free utilities for JSON, encoding, text manipulation, code generation, and database schemas.",
+    siteName: "DevLoom",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DevLoom - Free Developer Tools Directory",
+    description: "Fast, simple, and powerful online tools for developers. Free utilities for JSON, encoding, text manipulation, code generation, and database schemas.",
+    creator: "@RohitSharma",
+  },
 };
 
 export default function RootLayout({
