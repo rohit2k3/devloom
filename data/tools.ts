@@ -25,19 +25,19 @@ export interface Tool {
 
 export const tools: Tool[] = [
   // JSON Tools
-  { name: "JSON Formatter", slug: "json-formatter", description: "Format, validate, and beautify your JSON data.", category: "JSON Tools", icon: "Braces", popular: true },
-  { name: "JSON Validator", slug: "json-validator", description: "Validate JSON data to ensure it is syntactically correct.", category: "JSON Tools", icon: "CheckCircle", popular: false },
-  { name: "JSON Minifier", slug: "json-minifier", description: "Minify JSON data by removing whitespace and comments.", category: "JSON Tools", icon: "Minimize", popular: false },
+  { name: "JSON Formatter", slug: "json-formatter", description: "Format, validate, and beautify your JSON data instantly. Supports nested objects, arrays, and provides clear syntax highlighting.", category: "JSON Tools", icon: "Braces", popular: true },
+  { name: "JSON Validator", slug: "json-validator", description: "Validate JSON data to ensure it is syntactically correct. Instantly highlights errors and shows exactly where your JSON is malformed.", category: "JSON Tools", icon: "CheckCircle", popular: false },
+  { name: "JSON Minifier", slug: "json-minifier", description: "Minify JSON data by removing whitespace, newlines, and comments to reduce payload size for APIs and storage.", category: "JSON Tools", icon: "Minimize", popular: false },
 
   // Web & Networking
   { name: "API Tester", slug: "api-tester", description: "A postman-like HTTP client to test REST APIs, send requests, and inspect responses.", category: "Web & Networking", icon: "Network", popular: false },
 
   // Encoding Tools
-  { name: "Base64 Encoder", slug: "base64-encoder", description: "Encode strings to Base64 format instantly.", category: "Encoding Tools", icon: "FileCode", popular: true },
-  { name: "Base64 Decoder", slug: "base64-decoder", description: "Decode Base64 strings back to text format.", category: "Encoding Tools", icon: "Unlock", popular: false },
-  { name: "URL Encoder", slug: "url-encoder", description: "Encode strings to be safely used in URLs.", category: "Encoding Tools", icon: "Link", popular: false },
-  { name: "URL Decoder", slug: "url-decoder", description: "Decode URL-encoded strings back to standard text.", category: "Encoding Tools", icon: "Link2Off", popular: false },
-  { name: "JWT Decoder", slug: "jwt-decoder", description: "Decode and inspect JSON Web Tokens (JWT).", category: "Encoding Tools", icon: "Key", popular: true },
+  { name: "Base64 Encoder", slug: "base64-encoder", description: "Encode any string or text to Base64 format instantly. Useful for encoding images, credentials, and binary data for APIs.", category: "Encoding Tools", icon: "FileCode", popular: true },
+  { name: "Base64 Decoder", slug: "base64-decoder", description: "Decode Base64 encoded strings back to plain readable text. Supports standard and URL-safe Base64 encoding variants.", category: "Encoding Tools", icon: "Unlock", popular: false },
+  { name: "URL Encoder", slug: "url-encoder", description: "Encode strings to be safely used in URLs by escaping special characters. Essential for building query parameters and REST API calls.", category: "Encoding Tools", icon: "Link", popular: false },
+  { name: "URL Decoder", slug: "url-decoder", description: "Decode URL-encoded strings (percent-encoded) back to human-readable text. Great for debugging query parameters and API requests.", category: "Encoding Tools", icon: "Link2Off", popular: false },
+  { name: "JWT Decoder", slug: "jwt-decoder", description: "Decode and inspect JSON Web Tokens (JWT) — view header, payload, and verify the expiry without any server-side code.", category: "Encoding Tools", icon: "Key", popular: true },
 
   // Generator Tools
   { name: "UUID Generator", slug: "uuid-generator", description: "Generate universally unique identifiers (UUID v4).", category: "Generator Tools", icon: "Fingerprint", popular: true },
@@ -47,16 +47,16 @@ export const tools: Tool[] = [
   { name: "Random String Generator", slug: "random-string-generator", description: "Generate random strings of any length and character set.", category: "Generator Tools", icon: "Dices", popular: false },
 
   // Security Tools
-  { name: "Password Generator", slug: "password-generator", description: "Create secure, strong, and random passwords.", category: "Security Tools", icon: "KeySquare", popular: true },
-  { name: "Hash Generator", slug: "hash-generator", description: "Generate SHA-1, SHA-256, SHA-384, SHA-512 hashes from text.", category: "Security Tools", icon: "Hash", popular: false },
+  { name: "Password Generator", slug: "password-generator", description: "Create secure, strong, and random passwords with customizable length and character sets including symbols, numbers, and mixed case.", category: "Security Tools", icon: "KeySquare", popular: true },
+  { name: "Hash Generator", slug: "hash-generator", description: "Generate cryptographic hashes — SHA-1, SHA-256, SHA-384, SHA-512 — from any input text. Runs entirely in your browser.", category: "Security Tools", icon: "Hash", popular: false },
 
   // Text Tools
-  { name: "Word Counter", slug: "word-counter", description: "Count words, characters, sentences, and paragraphs.", category: "Text Tools", icon: "Text", popular: false },
-  { name: "Case Converter", slug: "case-converter", description: "Convert text to uppercase, lowercase, camelCase, etc.", category: "Text Tools", icon: "CaseUpper", popular: false },
-  { name: "Markdown Preview", slug: "markdown-preview", description: "Write and preview Markdown in real-time.", category: "Text Tools", icon: "FileText", popular: true },
-  { name: "Diff Checker", slug: "diff-checker", description: "Compare two text snippets and highlight line-by-line differences.", category: "Text Tools", icon: "SplitSquareHorizontal", popular: false },
-  { name: "Text to Binary", slug: "text-to-binary", description: "Convert text into binary code.", category: "Text Tools", icon: "Binary", popular: false },
-  { name: "Binary to Text", slug: "binary-to-text", description: "Convert binary code back into readable text.", category: "Text Tools", icon: "FileDigit", popular: false },
+  { name: "Word Counter", slug: "word-counter", description: "Count words, characters, sentences, and paragraphs in your text. Useful for essays, blog posts, and content with word limits.", category: "Text Tools", icon: "Text", popular: false },
+  { name: "Case Converter", slug: "case-converter", description: "Convert text between uppercase, lowercase, camelCase, snake_case, PascalCase, and more with a single click.", category: "Text Tools", icon: "CaseUpper", popular: false },
+  { name: "Markdown Preview", slug: "markdown-preview", description: "Write and preview Markdown in real-time with a live rendered side-by-side view. Supports GitHub-flavored Markdown.", category: "Text Tools", icon: "FileText", popular: true },
+  { name: "Diff Checker", slug: "diff-checker", description: "Compare two text snippets and highlight line-by-line differences. Great for reviewing code changes, config files, and document revisions.", category: "Text Tools", icon: "SplitSquareHorizontal", popular: false },
+  { name: "Text to Binary", slug: "text-to-binary", description: "Convert any text string into binary code (0s and 1s). Shows the binary representation of every character in your input.", category: "Text Tools", icon: "Binary", popular: false },
+  { name: "Binary to Text", slug: "binary-to-text", description: "Convert binary code (0s and 1s) back into readable ASCII text. Supports space-separated and continuous binary strings.", category: "Text Tools", icon: "FileDigit", popular: false },
 
   // Web / URL Tools
   { name: "URL Parser", slug: "url-parser", description: "Parse URLs to extract protocol, domain, port, and query parameters.", category: "Text Tools", icon: "Globe", popular: false },

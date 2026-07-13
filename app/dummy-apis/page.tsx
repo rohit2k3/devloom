@@ -4,7 +4,13 @@ import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "Free Dummy APIs for Testing - DevLoom",
-  description: "Free REST APIs with mock data for testing and prototyping your frontend applications. Includes E-commerce, users, and more.",
+  description: "Free REST APIs with mock data for testing and prototyping your frontend applications. Includes E-Commerce, users, and more. No auth required.",
+  keywords: ["dummy api", "fake rest api", "mock api", "free json api", "api testing", "e-commerce api", "mock data", "prototype api"],
+  openGraph: {
+    title: "Free Dummy APIs for Testing - DevLoom",
+    description: "Free REST APIs with mock data for testing and prototyping your frontend applications.",
+    url: "https://devloom.xyz/dummy-apis",
+  }
 }
 
 const CATEGORIES = [

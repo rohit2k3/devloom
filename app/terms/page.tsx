@@ -1,8 +1,14 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | DevTools",
-  description: "Terms and Conditions for DevTools",
+  title: "Terms & Conditions",
+  description: "Read DevLoom's Terms and Conditions. Free developer tools with no logins required. Learn about acceptable use, disclaimer, and your rights.",
+  keywords: ["terms and conditions", "devloom terms", "terms of service", "acceptable use policy"],
+  openGraph: {
+    title: "Terms & Conditions - DevLoom",
+    description: "DevLoom's terms of service for using our free online developer tools.",
+    url: "https://devloom.xyz/terms",
+  }
 }
 
 export default function TermsAndConditionsPage() {

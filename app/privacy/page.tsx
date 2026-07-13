@@ -1,8 +1,14 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | DevTools",
-  description: "Privacy Policy for DevTools",
+  title: "Privacy Policy",
+  description: "Read DevLoom's Privacy Policy. All tools run entirely in your browser — zero data is sent to any server. Your privacy is our top priority.",
+  keywords: ["privacy policy", "devloom privacy", "data policy", "browser tools privacy"],
+  openGraph: {
+    title: "Privacy Policy - DevLoom",
+    description: "All DevLoom tools run entirely in your browser. We do not collect or store your data.",
+    url: "https://devloom.xyz/privacy",
+  }
 }
 
 export default function PrivacyPolicyPage() {
