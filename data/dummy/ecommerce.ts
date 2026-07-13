@@ -37,6 +37,22 @@ export interface DummyCart {
   total: number
 }
 
+export interface DummyOrder {
+  id: number
+  userId: number
+  cartId: number
+  totalAmount: number
+  status: "pending" | "processing" | "shipped" | "delivered" | "cancelled"
+  shippingAddress: {
+    street: string
+    city: string
+    state: string
+    zipCode: string
+    country: string
+  }
+  createdAt: string
+}
+
 export const dummyCategories: DummyCategory[] = [
   { id: "1", name: "Smartphones", slug: "smartphones" },
   { id: "2", name: "Laptops", slug: "laptops" },
@@ -204,5 +220,38 @@ export const dummyCarts: DummyCart[] = [
       { id: 7, quantity: 3 }
     ],
     total: 3544
+  }
+]
+
+export const dummyOrders: DummyOrder[] = [
+  {
+    id: 101,
+    userId: 1,
+    cartId: 1,
+    totalAmount: 2133,
+    status: "delivered",
+    shippingAddress: {
+      street: "123 Main St",
+      city: "New York",
+      state: "NY",
+      zipCode: "10001",
+      country: "USA"
+    },
+    createdAt: "2024-03-10T10:30:00Z"
+  },
+  {
+    id: 102,
+    userId: 2,
+    cartId: 2,
+    totalAmount: 3544,
+    status: "processing",
+    shippingAddress: {
+      street: "456 Oak Ave",
+      city: "San Francisco",
+      state: "CA",
+      zipCode: "94102",
+      country: "USA"
+    },
+    createdAt: "2024-03-12T14:45:00Z"
   }
 ]
