@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { tools, categories } from '@/data/tools'
+import { tools, categories, getCategorySlug } from '@/data/tools'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://devloom.xyz' 
@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => {
-    const categorySlug = category.toLowerCase().replace(/\s+/g, '-')
+    const categorySlug = getCategorySlug(category)
     return {
       url: `${baseUrl}/categories/${categorySlug}`,
       lastModified: new Date(),

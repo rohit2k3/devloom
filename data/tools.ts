@@ -105,3 +105,8 @@ export const getPopularTools = (): Tool[] => {
 };
 
 export const categories: ToolCategory[] = Array.from(new Set(tools.map(tool => tool.category)));
+
+export const getCategorySlug = (category: string): string => {
+  // Convert "Web & Networking" -> "web-and-networking"
+  return category.toLowerCase().replace(/ & /g, '-and-').replace(/\s+/g, '-');
+};

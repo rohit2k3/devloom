@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { categories, tools } from "@/data/tools"
+import { categories, tools, getCategorySlug } from "@/data/tools"
 import { Metadata } from "next"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Wrench } from "lucide-react"
@@ -33,7 +33,7 @@ export default function CategoriesIndexPage() {
             return (
               <Link 
                 key={category} 
-                href={`/categories/${category.toLowerCase()}`}
+                href={`/categories/${getCategorySlug(category)}`}
                 className="block outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl h-full"
               >
                 <Card className="h-full transition-all hover:shadow-md hover:border-primary/50 group">

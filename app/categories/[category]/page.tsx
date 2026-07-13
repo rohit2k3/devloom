@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { Metadata } from "next"
 
-import { tools, categories, ToolCategory } from "@/data/tools"
+import { tools, categories, getCategorySlug } from "@/data/tools"
 import { ToolCard } from "@/components/ui/tool-card"
 
 interface CategoryPageProps {
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const decodedCategory = decodeURIComponent(rawCategory)
   
   const actualCategory = categories.find(
-    c => c.toLowerCase().replace(/\s+/g, "-") === decodedCategory.toLowerCase()
+    c => getCategorySlug(c) === decodedCategory.toLowerCase()
   )
 
   if (!actualCategory) {
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
 export function generateStaticParams() {
   return categories.map((category) => ({
-    category: category.toLowerCase().replace(/\s+/g, "-"),
+    category: getCategorySlug(category),
   }))
 }
 
@@ -43,7 +43,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const decodedCategory = decodeURIComponent(rawCategory)
 
   const actualCategory = categories.find(
-    c => c.toLowerCase().replace(/\s+/g, "-") === decodedCategory.toLowerCase()
+    c => getCategorySlug(c) === decodedCategory.toLowerCase()
   )
 
   if (!actualCategory) {
