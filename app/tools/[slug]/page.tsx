@@ -38,6 +38,7 @@ import { SqlSchemaGenerator } from "@/components/tools/sql-schema-generator"
 import { JsonToDartModel } from "@/components/tools/json-to-dart-model"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
+import { FAQSection } from "@/components/ui/faq-section"
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>
@@ -156,21 +157,12 @@ export default async function ToolPage({ params }: ToolPageProps) {
           {ToolRenderer}
         </div>
 
-        {/* SEO Content */}
-        <div className="prose prose-slate dark:prose-invert max-w-none">
-          <h2>How to use {tool.name}</h2>
-          <p>
-            Using the {tool.name} is fast and effortless. Simply paste or type your input into
-            the editor above and the tool will process it instantly. You can copy the result directly
-            to your clipboard with one click.
-          </p>
-          <h3>Why use our {tool.name}?</h3>
-          <ul>
-            <li><strong>Fast:</strong> Everything runs directly in your browser — zero server latency.</li>
-            <li><strong>Secure:</strong> Your data never leaves your device. We store nothing.</li>
-            <li><strong>Free:</strong> 100% free forever, no account required.</li>
-          </ul>
-        </div>
+        {/* FAQ Section */}
+        <FAQSection items={[
+          { question: `What is the ${tool.name} tool used for?`, answer: `The ${tool.name} is a free developer utility designed to ${tool.description.toLowerCase()} It is extremely fast and runs entirely in your browser without requiring any server-side processing.` },
+          { question: `Is my data secure when using the ${tool.name}?`, answer: "Absolutely. All processing happens locally within your web browser. We do not send, store, or log any of your input data on our servers, ensuring complete privacy." },
+          { question: "Is this tool free to use?", answer: "Yes! All tools on DevLoom are 100% free forever and require no registration or account creation." },
+        ]} />
 
         {/* Related Tools */}
         {relatedTools.length > 0 && (

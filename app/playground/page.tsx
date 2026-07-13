@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import { Code2, Zap, Shield, Globe } from "lucide-react"
 import PlaygroundClient from "@/components/playground/playground-client"
 import { LANGUAGES } from "@/data/languages"
+import { FAQSection } from "@/components/ui/faq-section"
 
 export const metadata: Metadata = {
   title: "Code Playground - Run Code Online",
@@ -86,6 +87,14 @@ export default function PlaygroundPage() {
               </div>
             ))}
           </div>
+          
+          <FAQSection items={[
+            { question: "Is this code playground really free?", answer: "Yes, our playground is completely free to use with no account required." },
+            { question: "How does the code execution work?", answer: "We use a secure, sandboxed environment to safely run your code remotely without exposing your device." },
+            { question: "Which programming languages are supported?", answer: "We support over 20 languages including Python, JavaScript, TypeScript, Java, C++, Go, Rust, PHP, Ruby, and Kotlin." },
+            { question: "Can I install third-party libraries?", answer: "Currently, our sandbox supports the standard libraries for each language. Third-party package installation via pip, npm, etc. is not supported at this time." },
+            { question: "Are my code snippets saved?", answer: "No, we respect your privacy. Code snippets are not saved or logged on our servers." },
+          ]} />
         </div>
       </section>
 
