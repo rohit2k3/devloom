@@ -5,13 +5,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Wrench } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Tool Categories",
+  alternates: { canonical: "/categories" },
+  title: "Developer Tool Categories - Browse All Tools | DevLoom",
   description: "Browse all free developer tools by category. Find utilities for JSON formatting, CSS, HTML, Database schemas, text generation, and more.",
   keywords: ["developer tools categories", "json tools", "css tools", "html tools", "database tools", "utility categories"],
   openGraph: {
-    title: "Tool Categories - DevLoom",
-    description: "Browse all free developer tools by category. Find utilities for JSON formatting, CSS, HTML, Database schemas, text generation, and more.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Developer Tool Categories - Browse All Tools | DevLoom" }],
     url: "https://devloom.xyz/categories",
+    title: "Developer Tool Categories - Browse All Tools | DevLoom",
+    description: "Browse all free developer tools by category. Find utilities for JSON formatting, CSS, HTML, Database schemas, text generation, and more.",
+    // url: "https://devloom.xyz/categories",
   }
 }
 
@@ -21,9 +24,9 @@ export default function CategoriesIndexPage() {
       <div className="container max-w-7xl mx-auto space-y-12">
         <div className="space-y-4">
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight">Categories</h1>
-          <p className="text-xl text-muted-foreground">
+          <h2 className="text-xl text-muted-foreground font-normal">
             Browse our comprehensive collection of developer tools by category.
-          </p>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

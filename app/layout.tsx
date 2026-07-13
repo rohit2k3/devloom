@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://devloom.xyz"),
   title: {
     template: "%s | DevLoom",
-    default: "DevLoom - Free Developer Tools Directory",
+    default: "DevLoom - Comprehensive Collection of Free Developer Tools",
   },
   description: "Fast, simple, and powerful online tools for developers. Free utilities for JSON, encoding, text manipulation, code generation, and database schemas.",
   keywords: ["developer tools", "online tools", "json formatter", "regex tester", "free dev utilities", "code playground", "Rohit Sharma"],
@@ -29,9 +29,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://devloom.xyz",
-    title: "DevLoom - Free Developer Tools Directory",
+    title: "DevLoom - Comprehensive Collection of Free Developer Tools",
     description: "Fast, simple, and powerful online tools for developers. Free utilities for JSON, encoding, text manipulation, code generation, and database schemas.",
     siteName: "DevLoom",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "DevLoom Developer Tools" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -59,6 +60,22 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "DevLoom",
+                "url": "https://devloom.xyz",
+                "potentialAction": {
+                  "@type": "SearchAction",
+                  "target": "https://devloom.xyz/tools?q={search_term_string}",
+                  "query-input": "required name=search_term_string"
+                }
+              })
+            }}
+          />
           <Header />
           <main className="flex-1 flex flex-col">{children}</main>
           <Footer />

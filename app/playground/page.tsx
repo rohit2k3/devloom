@@ -5,14 +5,16 @@ import { LANGUAGES } from "@/data/languages"
 import { FAQSection } from "@/components/ui/faq-section"
 
 export const metadata: Metadata = {
-  title: "Code Playground - Run Code Online",
+  alternates: { canonical: "/playground" },
+  title: "Code Playground - Run Code Online for Free | DevLoom",
   description:
     "Free online code playground. Run Python, JavaScript, TypeScript, Java, C++, Go, Rust, PHP, Ruby, Kotlin, and more directly in your browser. No setup required.",
   keywords: ["online compiler", "code playground", "run code online", "javascript compiler", "python compiler", "online ide"],
   openGraph: {
-    title: "Code Playground - Run Code Online",
-    description: "Free online code playground. Run Python, JavaScript, TypeScript, Java, C++, Go, Rust, PHP, Ruby, Kotlin, and more directly in your browser.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Code Playground - Run Code Online for Free | DevLoom" }],
     url: "https://devloom.xyz/playground",
+    title: "Code Playground - Run Code Online for Free | DevLoom",
+    description: "Free online code playground. Run Python, JavaScript, TypeScript, Java, C++, Go, Rust, PHP, Ruby, Kotlin, and more directly in your browser.",
   }
 }
 

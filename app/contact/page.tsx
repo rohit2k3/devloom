@@ -1,13 +1,15 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Contact",
+  alternates: { canonical: "/contact" },
+  title: "Contact Us - Get in Touch with DevLoom Team | DevLoom",
   description: "Get in touch with DevLoom to suggest new tools, report bugs, or just say hello.",
   keywords: ["contact devloom", "developer tools contact", "suggest a tool", "report a bug"],
   openGraph: {
-    title: "Contact - DevLoom",
-    description: "Get in touch with DevLoom to suggest new tools, report bugs, or just say hello.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Contact Us - Get in Touch with DevLoom Team | DevLoom" }],
     url: "https://devloom.xyz/contact",
+    title: "Contact Us - Get in Touch with DevLoom Team | DevLoom",
+    description: "Get in touch with DevLoom to suggest new tools, report bugs, or just say hello.",
   }
 }
 
@@ -19,6 +21,7 @@ export default function ContactPage() {
         <p className="text-xl text-muted-foreground">
           We'd love to hear from you.
         </p>
+        <h2>Get in Touch</h2>
         <p>
           Whether you have a suggestion for a new tool, found a bug, or just want to say hello, 
           you can reach out to us at:

@@ -1,13 +1,15 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  alternates: { canonical: "/privacy" },
+  title: "Privacy Policy - DevLoom Free Developer Tools",
   description: "Read DevLoom's Privacy Policy. All tools run entirely in your browser — zero data is sent to any server. Your privacy is our top priority.",
   keywords: ["privacy policy", "devloom privacy", "data policy", "browser tools privacy"],
   openGraph: {
-    title: "Privacy Policy - DevLoom",
-    description: "All DevLoom tools run entirely in your browser. We do not collect or store your data.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Privacy Policy - DevLoom Free Developer Tools" }],
     url: "https://devloom.xyz/privacy",
+    title: "Privacy Policy - DevLoom Free Developer Tools",
+    description: "All DevLoom tools run entirely in your browser. We do not collect or store your data.",
   }
 }
 

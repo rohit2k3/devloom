@@ -3,13 +3,15 @@ import { Database, ShoppingCart, Users, ArrowRight } from "lucide-react"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Free Dummy APIs for Testing - DevLoom",
+  alternates: { canonical: "/dummy-apis" },
+  title: "Free Dummy APIs for Testing and Prototyping | DevLoom",
   description: "Free REST APIs with mock data for testing and prototyping your frontend applications. Includes E-Commerce, users, and more. No auth required.",
   keywords: ["dummy api", "fake rest api", "mock api", "free json api", "api testing", "e-commerce api", "mock data", "prototype api"],
   openGraph: {
-    title: "Free Dummy APIs for Testing - DevLoom",
-    description: "Free REST APIs with mock data for testing and prototyping your frontend applications.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Free Dummy APIs for Testing and Prototyping | DevLoom" }],
     url: "https://devloom.xyz/dummy-apis",
+    title: "Free Dummy APIs for Testing and Prototyping | DevLoom",
+    description: "Free REST APIs with mock data for testing and prototyping your frontend applications.",
   }
 }
 

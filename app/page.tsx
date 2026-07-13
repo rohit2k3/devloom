@@ -3,12 +3,14 @@ import { ToolsFeed } from "@/components/tools-feed"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "DevLoom - Free Developer Tools Directory",
+  alternates: { canonical: "/" },
+  title: "DevLoom - Comprehensive Free Developer Tools Directory",
   description: "A comprehensive collection of free online tools for developers. Utilities for JSON, HTML, CSS, SQL, text manipulation, code generation, and more.",
   openGraph: {
-    title: "DevLoom - Free Developer Tools Directory",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "DevLoom - Comprehensive Free Developer Tools Directory" }],
+    url: "https://devloom.xyz/",
+    title: "DevLoom - Comprehensive Free Developer Tools Directory",
     description: "A comprehensive collection of free online tools for developers. Utilities for JSON, HTML, CSS, SQL, text manipulation, code generation, and more.",
-    url: "https://devloom.xyz",
   }
 }
 
@@ -39,6 +41,7 @@ export default function Home() {
       {/* Main Content */}
       <section className="py-12 px-4 md:px-8 flex-1">
         <div className="container max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8 text-center sr-only">Our Tools Directory</h2>
           <ToolsFeed initialTools={tools} />
         </div>
       </section>

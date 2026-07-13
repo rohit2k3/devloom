@@ -1,13 +1,15 @@
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "About",
+  alternates: { canonical: "/about" },
+  title: "About DevLoom - The Free Online Developer Tools Directory",
   description: "Learn more about DevLoom, the ultimate free online developer tools directory.",
   keywords: ["about devloom", "developer tools about", "free developer tools"],
   openGraph: {
-    title: "About - DevLoom",
-    description: "Learn more about DevLoom, the ultimate free online developer tools directory.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "About DevLoom - The Free Online Developer Tools Directory" }],
     url: "https://devloom.xyz/about",
+    title: "About DevLoom - The Free Online Developer Tools Directory",
+    description: "Learn more about DevLoom, the ultimate free online developer tools directory.",
   }
 }
 
