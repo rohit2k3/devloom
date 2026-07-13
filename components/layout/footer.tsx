@@ -12,9 +12,9 @@ export function Footer() {
             rel="noreferrer"
             className="font-medium underline underline-offset-4"
           >
-            Developer
+            Rohit
           </a>
-          . The source code is available on{" "}
+          {/* . The source code is available on{" "}
           <a
             href="#"
             target="_blank"
@@ -22,12 +22,14 @@ export function Footer() {
             className="font-medium underline underline-offset-4"
           >
             GitHub
-          </a>
+          </a> */}
           .
         </p>
         <div className="flex items-center space-x-4 text-sm text-muted-foreground">
           <Link href="/about" className="hover:underline">About</Link>
           <Link href="/contact" className="hover:underline">Contact</Link>
+          <Link href="/privacy" className="hover:underline">Privacy</Link>
+          <Link href="/terms" className="hover:underline">Terms</Link>
         </div>
       </div>
     </footer>

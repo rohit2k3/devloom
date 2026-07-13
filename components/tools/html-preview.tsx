@@ -4,7 +4,11 @@ import { useState } from "react"
 import { Copy, RefreshCw } from "lucide-react"
 import { toast } from "sonner"
 
+import Editor from "@monaco-editor/react"
+import { useTheme } from "next-themes"
+
 export function HtmlPreview() {
+  const { theme } = useTheme()
   const [html, setHtml] = useState(`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,13 +41,23 @@ export function HtmlPreview() {
         </button>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 flex-1 min-h-[500px]">
-        <div className="flex flex-col border-r">
+        <div className="flex flex-col border-r h-full">
           <div className="p-2 border-b bg-muted/20 text-xs font-medium text-muted-foreground uppercase tracking-wider">HTML Editor</div>
-          <textarea
-            value={html}
-            onChange={(e) => setHtml(e.target.value)}
-            className="flex-1 resize-none p-4 font-mono text-sm bg-transparent focus:outline-none"
-          />
+          <div className="flex-1 min-h-[500px]">
+            <Editor
+              height="100%"
+              defaultLanguage="html"
+              theme={theme === "dark" ? "vs-dark" : "light"}
+              value={html}
+              onChange={(value) => setHtml(value || "")}
+              options={{
+                minimap: { enabled: false },
+                fontSize: 14,
+                wordWrap: "on",
+                padding: { top: 16 }
+              }}
+            />
+          </div>
         </div>
         <div className="flex flex-col">
           <div className="p-2 border-b bg-muted/20 text-xs font-medium text-muted-foreground uppercase tracking-wider">Live Preview</div>
