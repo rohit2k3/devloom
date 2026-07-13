@@ -11,6 +11,7 @@ export type ToolCategory =
   | "Date Tools"
   | "Image Tools"
   | "Database Tools"
+  | "Web & Networking"
   | "Code Generators";
 
 export interface Tool {
@@ -27,6 +28,9 @@ export const tools: Tool[] = [
   { name: "JSON Formatter", slug: "json-formatter", description: "Format, validate, and beautify your JSON data.", category: "JSON Tools", icon: "Braces", popular: true },
   { name: "JSON Validator", slug: "json-validator", description: "Validate JSON data to ensure it is syntactically correct.", category: "JSON Tools", icon: "CheckCircle", popular: false },
   { name: "JSON Minifier", slug: "json-minifier", description: "Minify JSON data by removing whitespace and comments.", category: "JSON Tools", icon: "Minimize", popular: false },
+
+  // Web & Networking
+  { name: "API Tester", slug: "api-tester", description: "A postman-like HTTP client to test REST APIs, send requests, and inspect responses.", category: "Web & Networking", icon: "Network", popular: false },
 
   // Encoding Tools
   { name: "Base64 Encoder", slug: "base64-encoder", description: "Encode strings to Base64 format instantly.", category: "Encoding Tools", icon: "FileCode", popular: true },

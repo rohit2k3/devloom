@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { Wrench, Code2 } from "lucide-react"
+import { Wrench, Code2, Network } from "lucide-react"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -18,7 +18,7 @@ export function Header() {
             <Wrench className="h-6 w-6" />
             <span className="flex items-center gap-1.5 transition-all text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 font-semibold border border-emerald-200 dark:border-emerald-800">
               <Code2 className="h-3.5 w-3.5" />
-              DevTools
+              DevLoom
             </span>
           </Link>
 
@@ -56,6 +56,15 @@ export function Header() {
             >
               <Wrench className="h-3.5 w-3.5" />
               Dummy APIs
+            </Link>
+            <Link
+              href="/tools/api-tester"
+              className={`flex items-center gap-1.5 transition-all hover:text-foreground/80 px-3 py-1.5 rounded-lg hover:bg-muted ${
+                pathname === "/tools/api-tester" ? "text-foreground bg-muted/50" : "text-foreground/60"
+              }`}
+            >
+              <Network className="h-3.5 w-3.5" />
+              API Tester
             </Link>
             <Link
               href="/about"
@@ -126,6 +135,16 @@ export function Header() {
             >
               <Wrench className="h-3.5 w-3.5" />
               Dummy APIs
+            </Link>
+            <Link
+              href="/tools/api-tester"
+              onClick={() => setIsOpen(false)}
+              className={`flex w-fit items-center gap-1.5 text-sm font-semibold transition-all ${
+                pathname === "/tools/api-tester" ? "text-emerald-600 dark:text-emerald-400" : "text-foreground/60 hover:text-foreground/80"
+              }`}
+            >
+              <Network className="h-3.5 w-3.5" />
+              API Tester
             </Link>
             <Link
               href="/about"

@@ -39,6 +39,7 @@ import { JsonToDartModel } from "@/components/tools/json-to-dart-model"
 import { TextToBinary } from "@/components/tools/text-to-binary"
 import { BinaryToText } from "@/components/tools/binary-to-text"
 import { UrlParser } from "@/components/tools/url-parser"
+import { ApiTester } from "@/components/tools/api-tester"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
 import { FAQSection } from "@/components/ui/faq-section"
@@ -132,6 +133,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "text-to-binary":          ToolRenderer = <TextToBinary />; break
     case "binary-to-text":          ToolRenderer = <BinaryToText />; break
     case "url-parser":              ToolRenderer = <UrlParser />; break
+    case "api-tester":              ToolRenderer = <ApiTester />; break
     default:
       ToolRenderer = (
         <div className="p-12 text-center border border-dashed rounded-xl bg-muted/30">
