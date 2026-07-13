@@ -2,48 +2,63 @@ import { MetadataRoute } from 'next'
 import { tools, categories } from '@/data/tools'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://developer-tools.example.com' // Should be replaced with actual URL later
+  const baseUrl = 'https://devloom.xyz' 
 
-  const defaultRoutes = [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: `${baseUrl}`,
       lastModified: new Date(),
-      changeFrequency: 'daily' as const,
+      changeFrequency: 'yearly',
       priority: 1,
     },
     {
-      url: `${baseUrl}/categories`,
+      url: `${baseUrl}/playground`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'monthly',
       priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
     },
   ]
 
-  const toolRoutes = tools.map((tool) => ({
+  const toolRoutes: MetadataRoute.Sitemap = tools.map((tool) => ({
     url: `${baseUrl}/tools/${tool.slug}`,
     lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
+    changeFrequency: 'monthly',
     priority: 0.8,
   }))
 
-  const categoryRoutes = categories.map((category) => ({
-    url: `${baseUrl}/categories/${category.toLowerCase()}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  }))
+  const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => {
+    const categorySlug = category.toLowerCase().replace(/\s+/g, '-')
+    return {
+      url: `${baseUrl}/categories/${categorySlug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }
+  })
 
-  return [...defaultRoutes, ...categoryRoutes, ...toolRoutes]
+  return [...staticRoutes, ...categoryRoutes, ...toolRoutes]
 }

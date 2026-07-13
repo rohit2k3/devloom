@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'https://developer-tools.example.com/sitemap.xml', // Should be replaced with actual URL later
+    sitemap: 'https://devloom.xyz/sitemap.xml',
   }
 }
