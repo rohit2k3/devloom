@@ -51,6 +51,11 @@ export const tools: Tool[] = [
   { name: "Case Converter", slug: "case-converter", description: "Convert text to uppercase, lowercase, camelCase, etc.", category: "Text Tools", icon: "CaseUpper", popular: false },
   { name: "Markdown Preview", slug: "markdown-preview", description: "Write and preview Markdown in real-time.", category: "Text Tools", icon: "FileText", popular: true },
   { name: "Diff Checker", slug: "diff-checker", description: "Compare two text snippets and highlight line-by-line differences.", category: "Text Tools", icon: "SplitSquareHorizontal", popular: false },
+  { name: "Text to Binary", slug: "text-to-binary", description: "Convert text into binary code.", category: "Text Tools", icon: "Binary", popular: false },
+  { name: "Binary to Text", slug: "binary-to-text", description: "Convert binary code back into readable text.", category: "Text Tools", icon: "FileDigit", popular: false },
+
+  // Web / URL Tools
+  { name: "URL Parser", slug: "url-parser", description: "Parse URLs to extract protocol, domain, port, and query parameters.", category: "Text Tools", icon: "Globe", popular: false },
 
   // HTML Tools
   { name: "HTML Formatter", slug: "html-formatter", description: "Format, beautify, and minify HTML code.", category: "HTML Tools", icon: "Code", popular: false },

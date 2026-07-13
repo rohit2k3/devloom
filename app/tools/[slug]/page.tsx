@@ -36,6 +36,9 @@ import { MongodbSchemaGenerator } from "@/components/tools/mongodb-schema-genera
 import { PrismaSchemaGenerator } from "@/components/tools/prisma-schema-generator"
 import { SqlSchemaGenerator } from "@/components/tools/sql-schema-generator"
 import { JsonToDartModel } from "@/components/tools/json-to-dart-model"
+import { TextToBinary } from "@/components/tools/text-to-binary"
+import { BinaryToText } from "@/components/tools/binary-to-text"
+import { UrlParser } from "@/components/tools/url-parser"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
 import { FAQSection } from "@/components/ui/faq-section"
@@ -126,6 +129,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "prisma-schema-generator": ToolRenderer = <PrismaSchemaGenerator />; break
     case "sql-schema-generator":    ToolRenderer = <SqlSchemaGenerator />; break
     case "json-to-dart-model":      ToolRenderer = <JsonToDartModel />; break
+    case "text-to-binary":          ToolRenderer = <TextToBinary />; break
+    case "binary-to-text":          ToolRenderer = <BinaryToText />; break
+    case "url-parser":              ToolRenderer = <UrlParser />; break
     default:
       ToolRenderer = (
         <div className="p-12 text-center border border-dashed rounded-xl bg-muted/30">
