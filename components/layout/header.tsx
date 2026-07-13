@@ -49,6 +49,15 @@ export function Header() {
               Playground
             </Link>
             <Link
+              href="/dummy-apis"
+              className={`flex items-center gap-1.5 transition-all hover:text-foreground/80 px-3 py-1.5 rounded-lg hover:bg-muted ${
+                pathname.startsWith("/dummy-apis") ? "text-foreground bg-muted/50" : "text-foreground/60"
+              }`}
+            >
+              <Wrench className="h-3.5 w-3.5" />
+              Dummy APIs
+            </Link>
+            <Link
               href="/about"
               className={`transition-colors hover:text-foreground/80 px-3 py-1.5 rounded-lg hover:bg-muted ${
                 pathname.startsWith("/about") ? "text-foreground bg-muted/50" : "text-foreground/60"
@@ -107,6 +116,16 @@ export function Header() {
             >
               <Code2 className="h-3.5 w-3.5" />
               Playground
+            </Link>
+            <Link
+              href="/dummy-apis"
+              onClick={() => setIsOpen(false)}
+              className={`flex w-fit items-center gap-1.5 text-sm font-semibold transition-all ${
+                pathname.startsWith("/dummy-apis") ? "text-emerald-600 dark:text-emerald-400" : "text-foreground/60 hover:text-foreground/80"
+              }`}
+            >
+              <Wrench className="h-3.5 w-3.5" />
+              Dummy APIs
             </Link>
             <Link
               href="/about"
