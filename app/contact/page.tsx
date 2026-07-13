@@ -24,7 +24,7 @@ export default function ContactPage() {
           you can reach out to us at:
         </p>
         <p>
-          <strong>Email:</strong> <a href="mailto:support@devtools.example.com">support@devtools.example.com</a>
+          <strong>Email:</strong> <a href="mailto:support@devtools.xyz">support@devtools.xyz</a>
         </p>
         <p>
           Or connect with us on GitHub and X (Twitter). We are always looking for contributors to help 
