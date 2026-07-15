@@ -40,9 +40,11 @@ import { TextToBinary } from "@/components/tools/text-to-binary"
 import { BinaryToText } from "@/components/tools/binary-to-text"
 import { UrlParser } from "@/components/tools/url-parser"
 import { ApiTester } from "@/components/tools/api-tester"
+// import { DeviceMockupGenerator } from "@/components/tools/device-mockup-generator"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
 import { FAQSection } from "@/components/ui/faq-section"
+import { DeviceMockupGenerator } from "@/components/tools/device-mockup-generator"
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>
@@ -134,6 +136,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "binary-to-text":          ToolRenderer = <BinaryToText />; break
     case "url-parser":              ToolRenderer = <UrlParser />; break
     case "api-tester":              ToolRenderer = <ApiTester />; break
+    case "device-mockup-generator": ToolRenderer = <DeviceMockupGenerator />; break
     default:
       ToolRenderer = (
         <div className="p-12 text-center border border-dashed rounded-xl bg-muted/30">
