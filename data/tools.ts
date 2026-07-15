@@ -12,7 +12,8 @@ export type ToolCategory =
   | "Image Tools"
   | "Database Tools"
   | "Web & Networking"
-  | "Code Generators";
+  | "Code Generators"
+  | "PDF Tools";
 
 export interface Tool {
   name: string;
@@ -90,6 +91,19 @@ export const tools: Tool[] = [
 
   // Code Generators
   { name: "JSON to Dart Model", slug: "json-to-dart-model", description: "Generate Flutter/Dart models with fromJson and toJson from JSON.", category: "Code Generators", icon: "Code2", popular: true },
+
+  // PDF Tools
+  { name: "Merge PDF", slug: "pdf/merge", description: "Combine multiple PDF files into one easily. Fast, secure, and free online PDF combiner.", category: "PDF Tools", icon: "FilePlus", popular: true },
+  { name: "Split PDF", slug: "pdf/split", description: "Split PDF files into individual pages or extract specific page ranges.", category: "PDF Tools", icon: "SplitSquareHorizontal", popular: false },
+  { name: "Compress PDF", slug: "pdf/compress", description: "Reduce the file size of your PDF documents while maintaining quality.", category: "PDF Tools", icon: "Minimize", popular: false },
+  { name: "PDF to Word", slug: "pdf-to-word", description: "Convert PDF files to editable Word documents (DOCX).", category: "PDF Tools", icon: "FileText", popular: true },
+  { name: "Word to PDF", slug: "word-to-pdf", description: "Convert Word documents (DOCX, DOC) to PDF format.", category: "PDF Tools", icon: "FileText", popular: true },
+  { name: "PDF to JPG", slug: "pdf-to-jpg", description: "Extract images from PDF files or convert each page to a JPG image.", category: "PDF Tools", icon: "Image", popular: false },
+  { name: "JPG to PDF", slug: "jpg-to-pdf", description: "Convert JPG, PNG, and other images to PDF.", category: "PDF Tools", icon: "FileImage", popular: false },
+  { name: "PDF to Excel", slug: "pdf-to-excel", description: "Convert PDF data and tables to Excel spreadsheets (XLSX).", category: "PDF Tools", icon: "Table", popular: false },
+  { name: "Excel to PDF", slug: "excel-to-pdf", description: "Convert Excel spreadsheets (XLSX, XLS) to PDF.", category: "PDF Tools", icon: "TableProperties", popular: false },
+  { name: "PDF to PowerPoint", slug: "pdf-to-powerpoint", description: "Convert PDF presentations to editable PowerPoint (PPTX) format.", category: "PDF Tools", icon: "Presentation", popular: false },
+  { name: "PowerPoint to PDF", slug: "powerpoint-to-pdf", description: "Convert PowerPoint presentations (PPTX, PPT) to PDF format.", category: "PDF Tools", icon: "Presentation", popular: false },
 ];
 
 export const getToolBySlug = (slug: string): Tool | undefined => {
