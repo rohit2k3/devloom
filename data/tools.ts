@@ -82,6 +82,7 @@ export const tools: Tool[] = [
   { name: "Timestamp Converter", slug: "timestamp-converter", description: "Convert Unix timestamps to human-readable dates and vice versa.", category: "Date Tools", icon: "Clock", popular: false },
 
   // Image / Color Tools
+  { name: "Device Mockup Generator", slug: "device-mockup-generator", description: "Wrap your screenshots and app designs in beautiful device frames like iPhones, MacBooks, and more.", category: "Image Tools", icon: "MonitorSmartphone", popular: true },
   { name: "Color Picker", slug: "color-picker", description: "Pick colors and convert between HEX, RGB, and HSL.", category: "Image Tools", icon: "Pipette", popular: false },
 
   // Database Tools
