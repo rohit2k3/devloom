@@ -13,7 +13,10 @@ export const metadata: Metadata = {
     title: "Code Playground - Run Code Online",
     description: "Free online code playground. Run Python, JavaScript, TypeScript, Java, C++, Go, Rust, PHP, Ruby, Kotlin, and more directly in your browser.",
     url: "https://devloom.xyz/playground",
-  }
+  },
+  alternates: {
+    canonical: '/playground',
+  },
 }
 
 const FEATURES = [

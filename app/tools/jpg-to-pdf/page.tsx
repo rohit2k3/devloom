@@ -7,6 +7,9 @@ import { ArrowRight, FileImage } from "lucide-react";
 export const metadata: Metadata = {
   title: "JPG to PDF - Free Online Tool | DevLoom",
   description: "Convert JPG, PNG, and other images to PDF.",
+  alternates: {
+    canonical: '/tools/jpg-to-pdf',
+  },
 };
 
 export default function JPGtoPDFPage() {

@@ -7,6 +7,9 @@ import { ArrowRight, TableProperties } from "lucide-react";
 export const metadata: Metadata = {
   title: "Excel to PDF - Free Online Tool | DevLoom",
   description: "Convert Excel spreadsheets (XLSX, XLS) to PDF.",
+  alternates: {
+    canonical: '/tools/excel-to-pdf',
+  },
 };
 
 export default function ExceltoPDFPage() {

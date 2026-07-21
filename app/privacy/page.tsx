@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     title: "Privacy Policy - DevLoom",
     description: "All DevLoom tools run entirely in your browser. We do not collect or store your data.",
     url: "https://devloom.xyz/privacy",
-  }
+  },
+  alternates: {
+    canonical: '/privacy',
+  },
 }
 
 export default function PrivacyPolicyPage() {

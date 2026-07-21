@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     description: "Merge multiple PDF files into one easily. Fast, secure, and free online PDF combiner.",
     url: "https://devloom.xyz/tools/pdf/merge",
   },
+  alternates: {
+    canonical: '/tools/pdf/merge',
+  },
 };
 
 export default function MergePdfPage() {

@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     title: "Terms & Conditions - DevLoom",
     description: "DevLoom's terms of service for using our free online developer tools.",
     url: "https://devloom.xyz/terms",
-  }
+  },
+  alternates: {
+    canonical: '/terms',
+  },
 }
 
 export default function TermsAndConditionsPage() {

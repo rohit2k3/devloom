@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     description: "Split PDF files into individual pages or extract specific page ranges easily.",
     url: "https://devloom.xyz/tools/pdf/split",
   },
+  alternates: {
+    canonical: '/tools/pdf/split',
+  },
 };
 
 export default function SplitPdfPage() {

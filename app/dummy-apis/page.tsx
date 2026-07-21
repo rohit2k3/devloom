@@ -10,7 +10,10 @@ export const metadata: Metadata = {
     title: "Free Dummy APIs for Testing - DevLoom",
     description: "Free REST APIs with mock data for testing and prototyping your frontend applications.",
     url: "https://devloom.xyz/dummy-apis",
-  }
+  },
+  alternates: {
+    canonical: '/dummy-apis',
+  },
 }
 
 const CATEGORIES = [

@@ -7,6 +7,9 @@ import { ArrowRight, Presentation } from "lucide-react";
 export const metadata: Metadata = {
   title: "PDF to PowerPoint - Free Online Tool | DevLoom",
   description: "Convert PDF presentations to editable PowerPoint (PPTX) format.",
+  alternates: {
+    canonical: '/tools/pdf-to-powerpoint',
+  },
 };
 
 export default function PDFtoPowerPointPage() {

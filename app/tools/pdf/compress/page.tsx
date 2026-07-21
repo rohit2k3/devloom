@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     description: "Reduce the file size of your PDF documents while maintaining high quality.",
     url: "https://devloom.xyz/tools/pdf/compress",
   },
+  alternates: {
+    canonical: '/tools/pdf/compress',
+  },
 };
 
 export default function CompressPdfPage() {

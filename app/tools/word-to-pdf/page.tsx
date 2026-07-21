@@ -7,6 +7,9 @@ import { ArrowRight, FileText } from "lucide-react";
 export const metadata: Metadata = {
   title: "Word to PDF - Free Online Tool | DevLoom",
   description: "Convert Word documents (DOCX, DOC) to PDF format.",
+  alternates: {
+    canonical: '/tools/word-to-pdf',
+  },
 };
 
 export default function WordtoPDFPage() {

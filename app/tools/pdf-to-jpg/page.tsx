@@ -7,6 +7,9 @@ import { ArrowRight, Image } from "lucide-react";
 export const metadata: Metadata = {
   title: "PDF to JPG - Free Online Tool | DevLoom",
   description: "Extract images from PDF files or convert each page to a JPG image.",
+  alternates: {
+    canonical: '/tools/pdf-to-jpg',
+  },
 };
 
 export default function PDFtoJPGPage() {

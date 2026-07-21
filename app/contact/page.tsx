@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     title: "Contact - DevLoom",
     description: "Get in touch with DevLoom to suggest new tools, report bugs, or just say hello.",
     url: "https://devloom.xyz/contact",
-  }
+  },
+  alternates: {
+    canonical: '/contact',
+  },
 }
 
 export default function ContactPage() {

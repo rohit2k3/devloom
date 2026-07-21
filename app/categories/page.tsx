@@ -12,7 +12,10 @@ export const metadata: Metadata = {
     title: "Tool Categories - DevLoom",
     description: "Browse all free developer tools by category. Find utilities for JSON formatting, CSS, HTML, Database schemas, text generation, and more.",
     url: "https://devloom.xyz/categories",
-  }
+  },
+  alternates: {
+    canonical: '/categories',
+  },
 }
 
 export default function CategoriesIndexPage() {

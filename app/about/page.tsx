@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     title: "About - DevLoom",
     description: "Learn more about DevLoom, the ultimate free online developer tools directory.",
     url: "https://devloom.xyz/about",
-  }
+  },
+  alternates: {
+    canonical: '/about',
+  },
 }
 
 export default function AboutPage() {
