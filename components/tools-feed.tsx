@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { Search, X } from "lucide-react"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
@@ -45,6 +45,14 @@ function ToolCard({ tool }: { tool: Tool }) {
 export function ToolsFeed({ initialTools }: ToolsFeedProps) {
   const [searchQuery, setSearchQuery] = useState("")
   const [activeCategory, setActiveCategory] = useState<ToolCategory | "All">("All")
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const q = params.get("q")
+    if (q) {
+      setSearchQuery(q)
+    }
+  }, [])
 
   const filteredTools = useMemo(() => {
     return initialTools.filter((tool) => {
