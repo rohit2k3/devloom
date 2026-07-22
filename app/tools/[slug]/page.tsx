@@ -118,6 +118,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "case-converter":          ToolRenderer = <CaseConverter />; break
     case "markdown-preview":        ToolRenderer = <MarkdownPreview />; break
     case "diff-checker":            ToolRenderer = <DiffChecker />; break
+    case "json-diff":               ToolRenderer = <DiffChecker defaultLanguage="json" />; break
+    case "sql-diff":                ToolRenderer = <DiffChecker defaultLanguage="sql" />; break
     case "html-formatter":          ToolRenderer = <HtmlFormatter />; break
     case "html-preview":            ToolRenderer = <HtmlPreview />; break
     case "html-escaper":            ToolRenderer = <HtmlEscaper />; break

@@ -29,6 +29,7 @@ export const tools: Tool[] = [
   { name: "JSON Formatter", slug: "json-formatter", description: "Format, validate, and beautify your JSON data instantly. Supports nested objects, arrays, and provides clear syntax highlighting.", category: "JSON Tools", icon: "Braces", popular: true },
   { name: "JSON Validator", slug: "json-validator", description: "Validate JSON data to ensure it is syntactically correct. Instantly highlights errors and shows exactly where your JSON is malformed.", category: "JSON Tools", icon: "CheckCircle", popular: false },
   { name: "JSON Minifier", slug: "json-minifier", description: "Minify JSON data by removing whitespace, newlines, and comments to reduce payload size for APIs and storage.", category: "JSON Tools", icon: "Minimize", popular: false },
+  { name: "JSON Diff", slug: "json-diff", description: "Compare two JSON objects side-by-side with full syntax highlighting.", category: "JSON Tools", icon: "SplitSquareHorizontal", popular: true },
 
   // Web & Networking
   { name: "API Tester", slug: "api-tester", description: "A postman-like HTTP client to test REST APIs, send requests, and inspect responses.", category: "Web & Networking", icon: "Network", popular: false },
@@ -89,6 +90,7 @@ export const tools: Tool[] = [
   { name: "MongoDB Schema Generator", slug: "mongodb-schema-generator", description: "Generate Mongoose schemas from JSON objects.", category: "Database Tools", icon: "Database", popular: true },
   { name: "Prisma Schema Generator", slug: "prisma-schema-generator", description: "Generate Prisma schemas for PostgreSQL/MySQL from JSON objects.", category: "Database Tools", icon: "DatabaseZap", popular: true },
   { name: "SQL Table Generator", slug: "sql-schema-generator", description: "Generate standard SQL CREATE TABLE statements from JSON objects.", category: "Database Tools", icon: "TableProperties", popular: true },
+  { name: "SQL Diff", slug: "sql-diff", description: "Compare two SQL queries or schemas side-by-side with full syntax highlighting.", category: "Database Tools", icon: "SplitSquareHorizontal", popular: false },
 
   // Code Generators
   { name: "JSON to Dart Model", slug: "json-to-dart-model", description: "Generate Flutter/Dart models with fromJson and toJson from JSON.", category: "Code Generators", icon: "Code2", popular: true },
