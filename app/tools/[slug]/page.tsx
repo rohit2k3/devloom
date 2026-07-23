@@ -57,12 +57,15 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   return {
     title: `${tool.name} - Free Online Tool`,
     description: tool.description,
-    keywords: [tool.name.toLowerCase(), `free ${tool.name.toLowerCase()}`, "online tool", "developer tools", tool.category.toLowerCase(), "devloom"],
+    keywords: [tool.name.toLowerCase(), `free ${tool.name.toLowerCase()}`, "online tool", "developer tools", tool.category.toLowerCase(), "devloom", ...(tool?.keyword || [])],
     openGraph: {
       title: `${tool.name} - Free Online Tool | DevLoom`,
       description: tool.description,
       url: `https://devloom.xyz/tools/${slug}`,
-    }
+    },
+    alternates: {
+      canonical: `/tools/${slug}`,
+    },
   }
 }
 
@@ -99,45 +102,45 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   let ToolRenderer: React.ReactNode
   switch (tool.slug) {
-    case "json-formatter":          ToolRenderer = <JsonFormatter />; break
-    case "json-validator":          ToolRenderer = <JsonValidator />; break
-    case "json-minifier":           ToolRenderer = <JsonMinifier />; break
-    case "base64-encoder":          ToolRenderer = <Base64Encoder />; break
-    case "base64-decoder":          ToolRenderer = <Base64Decoder />; break
-    case "url-encoder":             ToolRenderer = <UrlEncoder />; break
-    case "url-decoder":             ToolRenderer = <UrlDecoder />; break
-    case "jwt-decoder":             ToolRenderer = <JwtDecoder />; break
-    case "uuid-generator":          ToolRenderer = <UuidGenerator />; break
-    case "qr-code-generator":       ToolRenderer = <QrCodeGenerator />; break
-    case "password-generator":      ToolRenderer = <PasswordGenerator />; break
-    case "hash-generator":          ToolRenderer = <HashGenerator />; break
-    case "lorem-ipsum-generator":   ToolRenderer = <LoremIpsumGenerator />; break
-    case "slug-generator":          ToolRenderer = <SlugGenerator />; break
+    case "json-formatter": ToolRenderer = <JsonFormatter />; break
+    case "json-validator": ToolRenderer = <JsonValidator />; break
+    case "json-minifier": ToolRenderer = <JsonMinifier />; break
+    case "base64-encoder": ToolRenderer = <Base64Encoder />; break
+    case "base64-decoder": ToolRenderer = <Base64Decoder />; break
+    case "url-encoder": ToolRenderer = <UrlEncoder />; break
+    case "url-decoder": ToolRenderer = <UrlDecoder />; break
+    case "jwt-decoder": ToolRenderer = <JwtDecoder />; break
+    case "uuid-generator": ToolRenderer = <UuidGenerator />; break
+    case "qr-code-generator": ToolRenderer = <QrCodeGenerator />; break
+    case "password-generator": ToolRenderer = <PasswordGenerator />; break
+    case "hash-generator": ToolRenderer = <HashGenerator />; break
+    case "lorem-ipsum-generator": ToolRenderer = <LoremIpsumGenerator />; break
+    case "slug-generator": ToolRenderer = <SlugGenerator />; break
     case "random-string-generator": ToolRenderer = <RandomStringGenerator />; break
-    case "word-counter":            ToolRenderer = <WordCounter />; break
-    case "case-converter":          ToolRenderer = <CaseConverter />; break
-    case "markdown-preview":        ToolRenderer = <MarkdownPreview />; break
-    case "diff-checker":            ToolRenderer = <DiffChecker />; break
-    case "json-diff":               ToolRenderer = <DiffChecker defaultLanguage="json" />; break
-    case "sql-diff":                ToolRenderer = <DiffChecker defaultLanguage="sql" />; break
-    case "html-formatter":          ToolRenderer = <HtmlFormatter />; break
-    case "html-preview":            ToolRenderer = <HtmlPreview />; break
-    case "html-escaper":            ToolRenderer = <HtmlEscaper />; break
-    case "html-color-palette":      ToolRenderer = <HtmlColorPalette />; break
-    case "css-formatter":           ToolRenderer = <CssFormatter />; break
-    case "gradient-generator":      ToolRenderer = <GradientGenerator />; break
-    case "javascript-beautifier":   ToolRenderer = <JavaScriptBeautifier />; break
-    case "regex-tester":            ToolRenderer = <RegexTester />; break
-    case "timestamp-converter":     ToolRenderer = <TimestampConverter />; break
-    case "color-picker":            ToolRenderer = <ColorPicker />; break
-    case "mongodb-schema-generator":ToolRenderer = <MongodbSchemaGenerator />; break
+    case "word-counter": ToolRenderer = <WordCounter />; break
+    case "case-converter": ToolRenderer = <CaseConverter />; break
+    case "markdown-preview": ToolRenderer = <MarkdownPreview />; break
+    case "diff-checker": ToolRenderer = <DiffChecker />; break
+    case "json-diff": ToolRenderer = <DiffChecker defaultLanguage="json" />; break
+    case "sql-diff": ToolRenderer = <DiffChecker defaultLanguage="sql" />; break
+    case "html-formatter": ToolRenderer = <HtmlFormatter />; break
+    case "html-preview": ToolRenderer = <HtmlPreview />; break
+    case "html-escaper": ToolRenderer = <HtmlEscaper />; break
+    case "html-color-palette": ToolRenderer = <HtmlColorPalette />; break
+    case "css-formatter": ToolRenderer = <CssFormatter />; break
+    case "gradient-generator": ToolRenderer = <GradientGenerator />; break
+    case "javascript-beautifier": ToolRenderer = <JavaScriptBeautifier />; break
+    case "regex-tester": ToolRenderer = <RegexTester />; break
+    case "timestamp-converter": ToolRenderer = <TimestampConverter />; break
+    case "color-picker": ToolRenderer = <ColorPicker />; break
+    case "mongodb-schema-generator": ToolRenderer = <MongodbSchemaGenerator />; break
     case "prisma-schema-generator": ToolRenderer = <PrismaSchemaGenerator />; break
-    case "sql-schema-generator":    ToolRenderer = <SqlSchemaGenerator />; break
-    case "json-to-dart-model":      ToolRenderer = <JsonToDartModel />; break
-    case "text-to-binary":          ToolRenderer = <TextToBinary />; break
-    case "binary-to-text":          ToolRenderer = <BinaryToText />; break
-    case "url-parser":              ToolRenderer = <UrlParser />; break
-    case "api-tester":              ToolRenderer = <ApiTester />; break
+    case "sql-schema-generator": ToolRenderer = <SqlSchemaGenerator />; break
+    case "json-to-dart-model": ToolRenderer = <JsonToDartModel />; break
+    case "text-to-binary": ToolRenderer = <TextToBinary />; break
+    case "binary-to-text": ToolRenderer = <BinaryToText />; break
+    case "url-parser": ToolRenderer = <UrlParser />; break
+    case "api-tester": ToolRenderer = <ApiTester />; break
     case "device-mockup-generator": ToolRenderer = <DeviceMockupGenerator />; break
     default:
       ToolRenderer = (

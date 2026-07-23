@@ -1,4 +1,4 @@
-export type ToolCategory = 
+export type ToolCategory =
   | "JSON Tools"
   | "Text Tools"
   | "Encoding Tools"
@@ -22,6 +22,7 @@ export interface Tool {
   category: ToolCategory;
   icon: string;
   popular: boolean;
+  keyword?: string[]
 }
 
 export const tools: Tool[] = [
@@ -93,7 +94,55 @@ export const tools: Tool[] = [
   { name: "SQL Diff", slug: "sql-diff", description: "Compare two SQL queries or schemas side-by-side with full syntax highlighting.", category: "Database Tools", icon: "SplitSquareHorizontal", popular: false },
 
   // Code Generators
-  { name: "JSON to Dart Model", slug: "json-to-dart-model", description: "Generate Flutter/Dart models with fromJson and toJson from JSON.", category: "Code Generators", icon: "Code2", popular: true },
+  {
+    name: "JSON to Dart Model", slug: "json-to-dart-model", description: "Generate Flutter/Dart models with fromJson and toJson from JSON.", category: "Code Generators", icon: "Code2", popular: true, keyword: [
+      "dart code generator from json",
+      "dart json example",
+      "dart json codable",
+      "dart fromjson example",
+      "dart json convert",
+      "dart jsonencoder",
+      "ai code generator dart",
+      "dart create json object",
+      "dart code generation tutorial",
+      "dart code generation",
+      "generate dart class from json",
+      "code generation dart",
+      "dart decode json string",
+      "dart json decoder",
+      "dart json encoder",
+      "dart json encode pretty",
+      "dart json format",
+      "g dart files",
+      "generate dart from json",
+      "dart json serializable generic",
+      "dart code gen",
+      "json dart flutter",
+      "dart code generator ai",
+      "dart json library",
+      "dart code to json converter",
+      "dart json decode",
+      "dart encode json",
+      "dart decode json to object",
+      "dart json object",
+      "dart code to json",
+      "qr code generator for json",
+      "dart json query",
+      "qr code json",
+      "dart json serialization",
+      "dart from json to object",
+      "dart fromjson tojson",
+      "dart json to class",
+      "dart json decode unexpected character",
+      "dart decode json",
+      "dart decode json array",
+      "dart dynamic json",
+      "dart convert jsondecode",
+      "code generator from json schema",
+      "dart json schema",
+      "dart json decode encode"
+    ]
+  },
 
   // PDF Tools
   { name: "Merge PDF", slug: "pdf/merge", description: "Combine multiple PDF files into one easily. Fast, secure, and free online PDF combiner.", category: "PDF Tools", icon: "FilePlus", popular: true },
