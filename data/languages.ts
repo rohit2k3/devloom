@@ -1,7 +1,7 @@
-import { 
-  SiJavascript, SiTypescript, SiPython, SiPhp, SiRuby, SiPerl, SiGnubash, 
-  SiKotlin, SiScala, SiCplusplus, SiC, SiRust, SiGo, SiSwift, 
-  SiDart, SiJulia, SiR, SiFortran, SiLua, SiD 
+import {
+  SiJavascript, SiTypescript, SiPython, SiPhp, SiRuby, SiPerl, SiGnubash,
+  SiKotlin, SiScala, SiCplusplus, SiC, SiRust, SiGo, SiSwift,
+  SiDart, SiJulia, SiR, SiFortran, SiLua, SiD
 } from "react-icons/si"
 import { FaJava } from "react-icons/fa"
 

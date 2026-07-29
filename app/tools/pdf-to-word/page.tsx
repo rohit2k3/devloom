@@ -1,8 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
-import { FAQSection } from "@/components/ui/faq-section";
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
+import { PDFToWordClient } from "./client";
 
 export const metadata: Metadata = {
   title: "PDF to Word - Free Online Tool | DevLoom",
@@ -30,10 +29,7 @@ export default function PDFtoWordPage() {
           <p className="text-xl text-muted-foreground">Convert PDF files to editable Word documents (DOCX).</p>
         </div>
 
-        <div className="rounded-2xl border bg-card text-card-foreground shadow-lg overflow-hidden p-6 md:p-12 text-center">
-          <h2 className="text-2xl font-bold mb-4">Coming Soon</h2>
-          <p className="text-muted-foreground">The PDF to Word processing logic is currently being implemented.</p>
-        </div>
+        <PDFToWordClient />
       </div>
     </div>
   );
