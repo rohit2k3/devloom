@@ -40,11 +40,13 @@ import { TextToBinary } from "@/components/tools/text-to-binary"
 import { BinaryToText } from "@/components/tools/binary-to-text"
 import { UrlParser } from "@/components/tools/url-parser"
 import { ApiTester } from "@/components/tools/api-tester"
-// import { DeviceMockupGenerator } from "@/components/tools/device-mockup-generator"
+import { DeviceMockupGenerator } from "@/components/tools/device-mockup-generator"
+import { ImageCompressor } from "@/components/tools/image-compressor"
+import { ImageOptimizer } from "@/components/tools/image-optimizer"
+import { ImageResizer } from "@/components/tools/image-resizer"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
 import { FAQSection } from "@/components/ui/faq-section"
-import { DeviceMockupGenerator } from "@/components/tools/device-mockup-generator"
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>
@@ -53,18 +55,53 @@ interface ToolPageProps {
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug } = await params
   const tool = getToolBySlug(slug)
-  if (!tool) return { title: "Tool Not Found" }
+  if (!tool) return { title: "Tool Not Found - DevLoom" }
+
+  const title = `${tool.name} - Free Online ${tool.category} | DevLoom`
+  const description = `${tool.description} Fast, free, 100% private in-browser processing with zero server uploads or registration.`
+
   return {
-    title: `${tool.name} - Free Online Tool`,
-    description: tool.description,
-    keywords: [tool.name.toLowerCase(), `free ${tool.name.toLowerCase()}`, "online tool", "developer tools", tool.category.toLowerCase(), "devloom", ...(tool?.keyword || [])],
+    title,
+    description,
+    keywords: [
+      tool.name.toLowerCase(),
+      `free ${tool.name.toLowerCase()}`,
+      `online ${tool.name.toLowerCase()}`,
+      tool.slug,
+      tool.category.toLowerCase(),
+      "developer tools",
+      "web utilities",
+      "free online tools",
+      "devloom",
+      ...(tool?.keyword || []),
+    ],
     openGraph: {
-      title: `${tool.name} - Free Online Tool | DevLoom`,
-      description: tool.description,
+      title,
+      description,
       url: `https://devloom.xyz/tools/${slug}`,
+      siteName: "DevLoom Developer Tools",
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      creator: "@devloom",
     },
     alternates: {
       canonical: `/tools/${slug}`,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
     },
   }
 }
@@ -142,6 +179,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "url-parser": ToolRenderer = <UrlParser />; break
     case "api-tester": ToolRenderer = <ApiTester />; break
     case "device-mockup-generator": ToolRenderer = <DeviceMockupGenerator />; break
+    case "image-compressor": ToolRenderer = <ImageCompressor />; break
+    case "image-optimizer": ToolRenderer = <ImageOptimizer />; break
+    case "image-resizer": ToolRenderer = <ImageResizer />; break
     default:
       ToolRenderer = (
         <div className="p-12 text-center border border-dashed rounded-xl bg-muted/30">
@@ -151,48 +191,133 @@ export default async function ToolPage({ params }: ToolPageProps) {
       )
   }
 
-  return (
-    <div className="flex-1 py-12 px-4 md:px-8">
-      <div className="container max-w-5xl mx-auto space-y-12">
+  const faqItems = [
+    {
+      question: `What is the ${tool.name} tool used for?`,
+      answer: `The ${tool.name} is a free online utility designed to ${tool.description.toLowerCase()} It processes data fast and runs 100% inside your web browser.`,
+    },
+    {
+      question: `Is my data private and secure when using ${tool.name}?`,
+      answer: `Yes, 100%. All processing is performed locally on your device via client-side JavaScript. None of your data, images, files, or text are ever uploaded, saved, or logged on external servers.`,
+    },
+    {
+      question: `Is ${tool.name} free to use?`,
+      answer: `Yes! ${tool.name} on DevLoom is completely free with no usage limits, no trial periods, and no account signup required.`,
+    },
+  ]
 
+  const categorySlug = tool.category.toLowerCase().replace(/\s+/g, "-")
+
+  const jsonLdSoftware = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: tool.name,
+    url: `https://devloom.xyz/tools/${tool.slug}`,
+    description: tool.description,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires HTML5 compatible web browser",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  }
+
+  const jsonLdBreadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://devloom.xyz" },
+      { "@type": "ListItem", position: 2, name: "Categories", item: "https://devloom.xyz/categories" },
+      { "@type": "ListItem", position: 3, name: tool.category, item: `https://devloom.xyz/categories/${categorySlug}` },
+      { "@type": "ListItem", position: 4, name: tool.name, item: `https://devloom.xyz/tools/${tool.slug}` },
+    ],
+  }
+
+  const jsonLdFaq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  }
+
+  return (
+    <article className="flex-1 py-12 px-4 md:px-8">
+      {/* Structured Data Scripts */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSoftware) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumbs) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+      />
+
+      <div className="container max-w-5xl mx-auto space-y-12">
         {/* Header */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <header className="space-y-3">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted-foreground">
             <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
             <span>/</span>
-            <Link href={`/categories/${tool.category.toLowerCase().replace(/\s+/g, "-")}`} className="hover:text-foreground transition-colors">{tool.category}</Link>
+            <Link href={`/categories/${categorySlug}`} className="hover:text-foreground transition-colors">{tool.category}</Link>
             <span>/</span>
-            <span>{tool.name}</span>
-          </div>
+            <span className="text-foreground font-medium">{tool.name}</span>
+          </nav>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight">{tool.name}</h1>
           <p className="text-xl text-muted-foreground">{tool.description}</p>
-        </div>
+        </header>
 
-        {/* Tool */}
-        <div className="rounded-xl border bg-card text-card-foreground shadow-sm overflow-hidden">
+        {/* Tool Workspace */}
+        <main className="rounded-2xl border bg-card text-card-foreground shadow-sm overflow-hidden">
           {ToolRenderer}
-        </div>
+        </main>
+
+        {/* SEO Guide & User Features */}
+        <section className="p-8 rounded-2xl border bg-card/40 backdrop-blur-sm space-y-6">
+          <h2 className="text-2xl font-bold tracking-tight">How to Use {tool.name}</h2>
+          <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
+            <li>Select or input your source files/data into the editor workspace above.</li>
+            <li>Customize configuration settings, target formats, quality levels, or parameters.</li>
+            <li>Inspect instant live previews, comparisons, or validated outputs.</li>
+            <li>Click the download or copy button to export your final processed results.</li>
+          </ol>
+
+          <h3 className="text-xl font-semibold tracking-tight pt-4 border-t">Why Use DevLoom's {tool.name}?</h3>
+          <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground">
+            <li><strong>100% Client-Side Privacy:</strong> Zero server uploads. Your data stays on your machine.</li>
+            <li><strong>Instant Performance:</strong> Powered by modern Web APIs and WebAssembly.</li>
+            <li><strong>Zero Cost:</strong> Forever free, no subscriptions, and no hidden limits.</li>
+          </ul>
+        </section>
 
         {/* FAQ Section */}
-        <FAQSection items={[
-          { question: `What is the ${tool.name} tool used for?`, answer: `The ${tool.name} is a free developer utility designed to ${tool.description.toLowerCase()} It is extremely fast and runs entirely in your browser without requiring any server-side processing.` },
-          { question: `Is my data secure when using the ${tool.name}?`, answer: "Absolutely. All processing happens locally within your web browser. We do not send, store, or log any of your input data on our servers, ensuring complete privacy." },
-          { question: "Is this tool free to use?", answer: "Yes! All tools on DevLoom are 100% free forever and require no registration or account creation." },
-        ]} />
+        <section>
+          <FAQSection items={faqItems} />
+        </section>
 
         {/* Related Tools */}
         {relatedTools.length > 0 && (
-          <div className="space-y-6 pt-12 border-t">
+          <nav aria-label="Related tools" className="space-y-6 pt-12 border-t">
             <h2 className="text-2xl font-bold">More {tool.category}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {relatedTools.map((relatedTool) => (
                 <RelatedToolCard key={relatedTool.slug} tool={relatedTool} />
               ))}
             </div>
-          </div>
+          </nav>
         )}
-
       </div>
-    </div>
+    </article>
   )
 }

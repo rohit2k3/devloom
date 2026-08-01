@@ -86,6 +86,9 @@ export const tools: Tool[] = [
   // Image / Color Tools
   { name: "Device Mockup Generator", slug: "device-mockup-generator", description: "Wrap your screenshots and app designs in beautiful device frames like iPhones, MacBooks, and more.", category: "Image Tools", icon: "MonitorSmartphone", popular: true },
   { name: "Color Picker", slug: "color-picker", description: "Pick colors and convert between HEX, RGB, and HSL.", category: "Image Tools", icon: "Pipette", popular: false },
+  { name: "Image Compressor", slug: "image-compressor", description: "Compress JPEG, PNG, WebP, GIF & AVIF images with custom quality, target file size (KB), and live before/after visual comparison.", category: "Image Tools", icon: "Minimize2", popular: true, keyword: ["image compressor", "compress image online", "reduce image size", "compress photo", "jpeg compressor", "png compressor", "webp compressor"] },
+  { name: "Image Optimizer", slug: "image-optimizer", description: "Optimize image files for the web with WebP conversion, EXIF metadata stripping, and preset web profiles for fast site load speed.", category: "Image Tools", icon: "Sparkles", popular: true, keyword: ["image optimizer", "optimize image for web", "strip exif data", "webp optimizer", "photo optimizer"] },
+  { name: "Image Resizer", slug: "image-resizer", description: "Resize image resolution by exact pixels, percentage ratio, or standard social media presets with aspect ratio lock.", category: "Image Tools", icon: "Scaling", popular: true, keyword: ["image resizer", "change image resolution", "resize photo by pixels", "image dimension changer", "resize image by percentage"] },
 
   // Database Tools
   { name: "MongoDB Schema Generator", slug: "mongodb-schema-generator", description: "Generate Mongoose schemas from JSON objects.", category: "Database Tools", icon: "Database", popular: true },
@@ -148,6 +151,7 @@ export const tools: Tool[] = [
   { name: "Merge PDF", slug: "pdf/merge", description: "Combine multiple PDF files into one easily. Fast, secure, and free online PDF combiner.", category: "PDF Tools", icon: "FilePlus", popular: true },
   { name: "Split PDF", slug: "pdf/split", description: "Split PDF files into individual pages or extract specific page ranges.", category: "PDF Tools", icon: "SplitSquareHorizontal", popular: false },
   { name: "Compress PDF", slug: "pdf/compress", description: "Reduce the file size of your PDF documents while maintaining quality.", category: "PDF Tools", icon: "Minimize", popular: false },
+  { name: "Edit PDF", slug: "pdf/edit", description: "Add text, signatures, drawings, highlights, and images to any PDF page and download the edited file.", category: "PDF Tools", icon: "FileEdit", popular: true },
   { name: "PDF to Word", slug: "pdf-to-word", description: "Convert PDF files to editable Word documents (DOCX).", category: "PDF Tools", icon: "FileText", popular: true },
   { name: "Word to PDF", slug: "word-to-pdf", description: "Convert Word documents (DOCX, DOC) to PDF format.", category: "PDF Tools", icon: "FileText", popular: true },
   { name: "PDF to JPG", slug: "pdf-to-jpg", description: "Extract images from PDF files or convert each page to a JPG image.", category: "PDF Tools", icon: "Image", popular: false },

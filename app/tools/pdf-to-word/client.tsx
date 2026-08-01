@@ -2,13 +2,29 @@
 
 import React, { useState, useRef } from "react";
 import { UploadCloud, FileText, Download, Loader2 } from "lucide-react";
-import * as pdfjsLib from "pdfjs-dist";
 import { Document, Packer, Paragraph, TextRun } from "docx";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
-if (typeof window !== "undefined") {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+let pdfjsPromise: Promise<typeof import("pdfjs-dist")> | null = null;
+
+interface PdfTextItem {
+  str: string;
+  width?: number;
+  transform: number[];
+}
+
+function getPdfjs() {
+  if (typeof window === "undefined") {
+    throw new Error("PDF conversion is only available in the browser.");
+  }
+  if (!pdfjsPromise) {
+    pdfjsPromise = import("pdfjs-dist").then((mod) => {
+      mod.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${mod.version}/build/pdf.worker.min.mjs`;
+      return mod;
+    });
+  }
+  return pdfjsPromise;
 }
 
 export function PDFToWordClient() {
@@ -44,6 +60,7 @@ export function PDFToWordClient() {
     setIsConverting(true);
     try {
       const arrayBuffer = await file.arrayBuffer();
+      const pdfjsLib = await getPdfjs();
       const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       
       const paragraphs: Paragraph[] = [];
@@ -53,9 +70,10 @@ export function PDFToWordClient() {
         const textContent = await page.getTextContent();
         
         // Group items by line based on Y coordinate
-        const lines: { [y: number]: any[] } = {};
+        const lines: { [y: number]: PdfTextItem[] } = {};
         
-        textContent.items.forEach((item: any) => {
+        textContent.items.forEach((raw) => {
+          const item = raw as PdfTextItem;
           // transform[5] is the y-coordinate. 
           // We round it to the nearest multiple of 5 to account for slight baseline variations in PDFs
           const y = Math.round(item.transform[5] / 5) * 5; 
