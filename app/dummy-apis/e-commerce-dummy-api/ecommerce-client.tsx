@@ -1,8 +1,62 @@
 "use client"
 
 import { useState } from "react"
-import { Database, Play, Loader2, ArrowLeft } from "lucide-react"
+import { Database, Play, Loader2, ArrowLeft, Copy, Check } from "lucide-react"
 import Link from "next/link"
+
+function CopyButton({
+  getText,
+  label = "Copy",
+  title = "Copy to clipboard",
+  theme = "light",
+  className = "",
+}: {
+  getText: () => string
+  label?: string
+  title?: string
+  theme?: "light" | "dark"
+  className?: string
+}) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = async (e: React.MouseEvent) => {
+    e.stopPropagation()
+    try {
+      const text = getText()
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (err) {
+      console.error("Failed to copy:", err)
+    }
+  }
+
+  const baseStyles =
+    theme === "dark"
+      ? "text-xs font-medium text-white/80 hover:text-white bg-white/10 hover:bg-white/15 border border-white/10 rounded-md px-2.5 py-1 transition-all flex items-center gap-1.5 active:scale-95 shrink-0"
+      : "text-xs font-medium text-muted-foreground hover:text-foreground bg-muted/60 hover:bg-muted border border-border/50 rounded-md px-2.5 py-1 transition-all flex items-center gap-1.5 active:scale-95 shrink-0"
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      title={title}
+      className={`${baseStyles} ${className}`}
+    >
+      {copied ? (
+        <>
+          <Check className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+          <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Copied!</span>
+        </>
+      ) : (
+        <>
+          <Copy className="w-3.5 h-3.5" />
+          <span>{label}</span>
+        </>
+      )}
+    </button>
+  )
+}
 
 const ECOMMERCE_API = {
   category: "E-Commerce",
@@ -237,22 +291,36 @@ export function EcommerceClient() {
                         </div>
                         
                         {/* Endpoint URL */}
-                        <div className="p-4 bg-muted/10 font-mono text-sm flex items-center gap-3 overflow-x-auto border-b">
-                          <span className={`px-2 py-1 rounded font-bold text-xs shrink-0 ${
-                            endpoint.method === 'GET' ? 'bg-green-500/20 text-green-700 dark:text-green-400' :
-                            endpoint.method === 'POST' ? 'bg-blue-500/20 text-blue-700 dark:text-blue-400' :
-                            endpoint.method === 'PUT' ? 'bg-orange-500/20 text-orange-700 dark:text-orange-400' :
-                            'bg-red-500/20 text-red-700 dark:text-red-400'
-                          }`}>
-                            {endpoint.method}
-                          </span>
-                          <span className="text-foreground shrink-0">{endpoint.path}</span>
+                        <div className="p-3 sm:p-4 bg-muted/10 font-mono text-sm flex items-center justify-between gap-3 border-b">
+                          <div className="flex items-center gap-3 overflow-x-auto min-w-0">
+                            <span className={`px-2 py-1 rounded font-bold text-xs shrink-0 ${
+                              endpoint.method === 'GET' ? 'bg-green-500/20 text-green-700 dark:text-green-400' :
+                              endpoint.method === 'POST' ? 'bg-blue-500/20 text-blue-700 dark:text-blue-400' :
+                              endpoint.method === 'PUT' ? 'bg-orange-500/20 text-orange-700 dark:text-orange-400' :
+                              'bg-red-500/20 text-red-700 dark:text-red-400'
+                            }`}>
+                              {endpoint.method}
+                            </span>
+                            <span className="text-foreground shrink-0 select-all">{endpoint.path}</span>
+                          </div>
+                          <CopyButton
+                            getText={() => typeof window !== 'undefined' ? `${window.location.origin}${endpoint.path}` : endpoint.path}
+                            label="Copy URL"
+                            title="Copy full API URL"
+                          />
                         </div>
-
+                        
                         {/* Request Body */}
                         {endpoint.body && (
                           <div className="p-4 bg-muted/5 border-b border-border/40 font-mono text-sm overflow-x-auto">
-                            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Request Body</div>
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Request Body</div>
+                              <CopyButton
+                                getText={() => JSON.stringify(endpoint.body, null, 2)}
+                                label="Copy"
+                                title="Copy request body JSON"
+                              />
+                            </div>
                             <pre className="text-blue-600 dark:text-blue-400">
                               {JSON.stringify(endpoint.body, null, 2)}
                             </pre>
@@ -262,8 +330,16 @@ export function EcommerceClient() {
                         {/* Response Window */}
                         {resState && (
                           <div className="relative border-t-0 bg-[#0d1117]">
-                            <div className="flex items-center px-4 py-2 border-b border-white/10 bg-white/5">
+                            <div className="flex items-center justify-between px-4 py-2 border-b border-white/10 bg-white/5">
                               <span className="text-xs font-semibold text-white/70 tracking-widest uppercase">JSON Response</span>
+                              {!resState.loading && resState.data && (
+                                <CopyButton
+                                  getText={() => resState.data}
+                                  label="Copy"
+                                  title="Copy response JSON"
+                                  theme="dark"
+                                />
+                              )}
                             </div>
                             <div className="p-4 overflow-x-auto max-h-[400px] overflow-y-auto">
                               {resState.loading ? (
