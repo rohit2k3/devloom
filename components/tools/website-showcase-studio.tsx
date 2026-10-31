@@ -32,7 +32,7 @@ export function WebsiteShowcaseStudio() {
                     <div className="upload-box"><input id="upload" type="file" accept="image/png,image/jpeg,image/webp"/>
                         <p className="helper">Use a tall desktop screenshot. PNG, JPG or WebP, up to 30 MB.</p>
                     </div>
-                    <p className="helper" id="imageName">QPET sample screenshot is loaded.</p>
+                    <p className="helper" id="imageName">DevLoom sample screenshot is loaded.</p>
                 </div>
                 <div className="field"><label htmlFor="duration">Video length</label><select id="duration" defaultValue="8">
                         <option value="8">8 seconds · original sequence</option>
@@ -71,7 +71,7 @@ export function WebsiteShowcaseStudio() {
                     </div>
                     <div className="preview-foot">
                         <div className="transport"><button id="preview" className="secondary" type="button">▶
-                                Preview</button><button id="stop" className="secondary" type="button" disabled>Stop</button><span className="clock" id="clock">0.0 / 8.0 s</span></div><a id="download" className="download" hidden>↓ Download video</a><button id="sample" className="sample" type="button">Use QPET example</button>
+                                Preview</button><button id="stop" className="secondary" type="button" disabled>Stop</button><span className="clock" id="clock">0.0 / 8.0 s</span></div><a id="download" className="download" hidden>↓ Download video</a><button id="sample" className="sample" type="button">Use DevLoom example</button>
                     </div>
                 </div>
                 <div className="timeline-label"><span>Your sequence</span><span>Click a scene to inspect</span></div>

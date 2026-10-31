@@ -18,12 +18,22 @@ try {
   await page.goto(`${baseURL}/categories/video-tools`, { waitUntil: 'domcontentloaded' });
   await page.getByRole('link', { name: /Website Showcase Studio/ }).click();
   await studio.locator('#create').waitFor({ state: 'visible' });
-  await studio.locator('#status').filter({ hasText: /(?:QPET|DevLoom) example is ready/ }).waitFor();
+  await studio.locator('#status').filter({ hasText: /DevLoom example is ready/ }).waitFor();
   await page.waitForFunction(() => !document.querySelector('.showcase-studio #create').disabled);
   if (await studio.locator('#connectionText').count()) {
     await studio.locator('#connectionText').filter({ hasText: /Screenshot mode|URL capture ready/ }).waitFor();
   }
-  assert.match(await studio.locator('#status').innerText(), /(?:QPET|DevLoom) example is ready/);
+  assert.match(await studio.locator('#status').innerText(), /DevLoom example is ready/);
+  const sampleImage = await readFile(new URL('../public/showcase-studio/devloom-sample.png', import.meta.url));
+  const servedSample = await page.request.get(`${baseURL}/showcase-studio/devloom-sample.png`);
+  assert.equal(servedSample.status(), 200);
+  assert.deepEqual(await servedSample.body(), sampleImage);
+  await studio.locator('#sample').click();
+  assert.equal(await studio.locator('#url').inputValue(), 'https://devloom.xyz/');
+  assert.match(await studio.locator('#sample').innerText(), /Use DevLoom example/);
+  assert.ok((await studio.locator('#imageName').innerText()).includes(`${sampleImage.readUInt32BE(16)} × ${sampleImage.readUInt32BE(20)}`));
+  const removedSample = await page.request.get(`${baseURL}/showcase-studio/sample.png`);
+  assert.equal(removedSample.status(), 404);
   assert.match(await studio.evaluate(el => getComputedStyle(el).fontFamily), /Geist/i);
 
   // Inspect every scene, both presentations, and configuration changes.
@@ -42,7 +52,7 @@ try {
   assert.equal(await studio.locator('#scrollValue').innerText(), '50%');
 
   // Uploaded screenshots must decode and appear in the preview.
-  await studio.locator('#upload').setInputFiles('public/showcase-studio/sample.png');
+  await studio.locator('#upload').setInputFiles('public/showcase-studio/devloom-sample.png');
   await studio.locator('#status').filter({ hasText: /Screenshot ready/ }).waitFor();
   await studio.locator('#url').fill('javascript:alert(1)');
   await studio.locator('#preview').click();
@@ -116,7 +126,7 @@ try {
   // Navigate away and return: effects must not leave duplicate listeners/recorders.
   await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Video Tools' }).click();
   await page.getByRole('link', { name: /Website Showcase Studio/ }).click();
-  await studio.locator('#status').filter({ hasText: /(?:QPET|DevLoom) example is ready/ }).waitFor();
+  await studio.locator('#status').filter({ hasText: /DevLoom example is ready/ }).waitFor();
   await page.waitForFunction(() => document.querySelector('.showcase-studio #create')?.disabled === false);
   assert.deepEqual(errors, []);
   console.log(`Showcase checks passed. Visuals and exported video: ${output}`);

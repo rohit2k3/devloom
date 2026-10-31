@@ -25,8 +25,11 @@ Preview the five scenes, adjust duration and scrolling, then create and download
 a 1080p video. Audio is synthesized in the browser. Exports use MP4 when supported,
 otherwise WebM. Keep the tab visible during playback and recording.
 
-The included QPET example works immediately. Screenshots and recordings remain
+The included DevLoom example works immediately. Screenshots and recordings remain
 in browser memory and are released when leaving the tool.
+
+The sample image is a full-page desktop capture of `https://devloom.xyz/`.
+Run `node scripts/capture-devloom-sample.mjs` to refresh the bundled screenshot.
 
 For **automatic URL capture in local development**, install Chromium:
 

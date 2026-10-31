@@ -199,7 +199,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const faqItems = isShowcase ? [
     {
       question: "How do I create a website showcase video?",
-      answer: "Upload a full-page PNG, JPG, or WebP screenshot, enter your website address, and choose Laptop or Browser. Adjust duration, scroll depth, and audio, then preview or create your video. The included QPET example lets you try it immediately.",
+      answer: "Upload a full-page PNG, JPG, or WebP screenshot, enter your website address, and choose Laptop or Browser. Adjust duration, scroll depth, and audio, then preview or create your video. The included DevLoom example lets you try it immediately.",
     },
     {
       question: "Are my screenshots and recordings uploaded?",
@@ -306,7 +306,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
           <h2 className="text-2xl font-bold tracking-tight">How to Use {tool.name}</h2>
           <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
             {isShowcase ? <>
-              <li>Upload a full-page screenshot, or select Use QPET example to try the included sample.</li>
+              <li>Upload a full-page screenshot, or select Use DevLoom example to try the included sample.</li>
               <li>Enter the website address and choose a laptop or browser presentation.</li>
               <li>Set video length, scroll depth, and audio. Click a scene to inspect it or Preview to play the sequence.</li>
               <li>Click Create video, keep this tab visible, and download the finished MP4 or WebM recording.</li>
