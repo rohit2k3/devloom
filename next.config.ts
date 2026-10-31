@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Playwright loads runtime assets dynamically; static tracing misses files
+  // such as playwright-core/browsers.json in a standalone deployment.
+  outputFileTracingIncludes: {
+    "/api/showcase/*": [
+      "./node_modules/playwright/**/*",
+      "./node_modules/playwright-core/**/*",
+    ],
+  },
   async headers() {
     return [
       {

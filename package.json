@@ -10,7 +10,9 @@
     "showcase:setup": "playwright install chromium",
     "showcase:check": "node scripts/verify-showcase.mjs",
     "showcase:check-network": "node scripts/verify-showcase-network.mjs",
-    "showcase:check-templates": "node scripts/verify-showcase-templates.mjs"
+    "showcase:check-templates": "node scripts/verify-showcase-templates.mjs",
+    "showcase:check-health": "node scripts/verify-showcase-health.mjs",
+    "showcase:check-standalone": "node scripts/verify-showcase-standalone.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
