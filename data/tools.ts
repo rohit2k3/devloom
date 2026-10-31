@@ -28,7 +28,7 @@ export interface Tool {
 
 export const tools: Tool[] = [
   // Video Tools
-  { name: "Website Showcase Studio", slug: "website-showcase-studio", description: "Turn website screenshots into cinematic laptop or browser videos with animated typing, smooth scrolling, and synchronized audio.", category: "Video Tools", icon: "Clapperboard", popular: true, keyword: ["website showcase", "website video", "website animator", "screen recording", "laptop showcase", "browser mockup"] },
+  { name: "Website Showcase Studio", slug: "website-showcase-studio", description: "Turn website screenshots into cinematic videos with seven templates, laptop, browser, monitor, and tablet frames, animated typing, and synchronized audio.", category: "Video Tools", icon: "Clapperboard", popular: true, keyword: ["website showcase", "website video", "website animator", "screen recording", "laptop showcase", "browser mockup", "video templates", "tablet mockup", "monitor mockup"] },
 
   // JSON Tools
   { name: "JSON Formatter", slug: "json-formatter", description: "Format, validate, and beautify your JSON data instantly. Supports nested objects, arrays, and provides clear syntax highlighting.", category: "JSON Tools", icon: "Braces", popular: true },

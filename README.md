@@ -20,10 +20,24 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 Find **Website Showcase Studio** under **Video Tools**, or open
 `/tools/website-showcase-studio`. Upload a full-page PNG, JPG, or WebP screenshot
-(up to 30 MB), enter the URL to animate, and choose a laptop or browser presentation.
+(up to 30 MB), enter the URL to animate, and choose a template from the gallery.
 Preview the five scenes, adjust duration and scrolling, then create and download
 a 1080p video. Audio is synthesized in the browser. Exports use MP4 when supported,
 otherwise WebM. Keep the tab visible during playback and recording.
+
+Seven templates are included: **Studio Laptop**, **Classic Browser**, **Aurora**
+(pastel blooms and camera drift), **Midnight** (a neon browser over a dark grid),
+**Editorial** (a warm split layout with your domain), **Desktop Monitor**, and
+**Tablet**. Template selection updates every scene and the exported video.
+The Laptop, Browser, Monitor, and Tablet buttons switch to their default designs.
+Templates are locked during playback and recording; stop the run to change designs.
+All frames start straight at **0°**, with no automatic rotation. Use the
+**Rotation** slider to set an angle from −20° to +20°. Tablet mode also exposes
+a **Tablet bezel thickness** slider (8–80 pixels). Midnight and Editorial show
+**Template text** fields for their captions, headings, labels, and footers; turn
+off **Show captions** to hide them. These controls update the preview and video,
+and stay locked while recording. Changes invalidate the previous export.
+Run `npm run showcase:check-templates` to check all designs and their video exports.
 
 The included DevLoom example works immediately. Screenshots and recordings remain
 in browser memory and are released when leaving the tool.
