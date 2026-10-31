@@ -79,10 +79,10 @@ export function WebsiteShowcaseStudio() {
                     <p className="helper" id="imageName">DevLoom sample screenshot is loaded.</p>
                 </div>
                 <div className="field"><label htmlFor="duration">Video length</label><select id="duration" defaultValue="8">
-                        <option value="8">8 seconds · original sequence</option>
-                        <option value="12">12 seconds · smoother tour</option>
-                        <option value="16">16 seconds · relaxed scroll</option>
-                        <option value="24">24 seconds · detailed tour</option>
+                        <option value="8">8 seconds · fast-paced</option>
+                        <option value="12">12 seconds · medium pace</option>
+                        <option value="16">16 seconds · relaxed</option>
+                        <option value="24">24 seconds · slow-paced</option>
                     </select></div>
                 <div className="field">
                     <div className="row"><label htmlFor="scroll">Scroll through
