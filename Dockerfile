@@ -45,6 +45,10 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
 
+# Fail the image build if standalone tracing omitted Playwright's runtime files
+# or if the non-root user cannot access the installed browser.
+RUN node -e "const { chromium } = require('playwright'); if (!require('node:fs').existsSync(chromium.executablePath())) throw new Error('Chromium runtime is missing');"
+
 EXPOSE 3000
 
 ENV PORT=3000

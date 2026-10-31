@@ -67,6 +67,12 @@ URL capture works on your deployed domain as well as localhost. Existing running
 containers must be replaced with the rebuilt image; restarting an old image will
 not install Chromium or update the capture code.
 
+The standalone build explicitly includes Playwright's complete runtime packages,
+including `playwright-core/browsers.json`. The Docker build checks that Playwright
+loads and that the application user can access Chromium before publishing an image.
+After `npm run build`, run `npm run showcase:check-standalone` to check the traced
+runtime files and start an isolated production server for a health/capture smoke test.
+
 If your reverse proxy changes host/protocol headers, forward `Host`,
 `X-Forwarded-Host`, and `X-Forwarded-Proto`, or set
 `SHOWCASE_ORIGIN=https://devloom.xyz` in the container environment. Give capture
