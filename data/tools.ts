@@ -10,6 +10,7 @@ export type ToolCategory =
   | "Regex Tools"
   | "Date Tools"
   | "Image Tools"
+  | "Video Tools"
   | "Database Tools"
   | "Web & Networking"
   | "Code Generators"
@@ -26,6 +27,9 @@ export interface Tool {
 }
 
 export const tools: Tool[] = [
+  // Video Tools
+  { name: "Website Showcase Studio", slug: "website-showcase-studio", description: "Turn website screenshots into cinematic laptop or browser videos with animated typing, smooth scrolling, and synchronized audio.", category: "Video Tools", icon: "Clapperboard", popular: true, keyword: ["website showcase", "website video", "website animator", "screen recording", "laptop showcase", "browser mockup"] },
+
   // JSON Tools
   { name: "JSON Formatter", slug: "json-formatter", description: "Format, validate, and beautify your JSON data instantly. Supports nested objects, arrays, and provides clear syntax highlighting.", category: "JSON Tools", icon: "Braces", popular: true },
   { name: "JSON Validator", slug: "json-validator", description: "Validate JSON data to ensure it is syntactically correct. Instantly highlights errors and shows exactly where your JSON is malformed.", category: "JSON Tools", icon: "CheckCircle", popular: false },

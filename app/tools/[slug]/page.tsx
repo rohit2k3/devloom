@@ -44,6 +44,7 @@ import { DeviceMockupGenerator } from "@/components/tools/device-mockup-generato
 import { ImageCompressor } from "@/components/tools/image-compressor"
 import { ImageOptimizer } from "@/components/tools/image-optimizer"
 import { ImageResizer } from "@/components/tools/image-resizer"
+import { WebsiteShowcaseStudio } from "@/components/tools/website-showcase-studio"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
 import { FAQSection } from "@/components/ui/faq-section"
@@ -58,7 +59,9 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   if (!tool) return { title: "Tool Not Found - DevLoom" }
 
   const title = `${tool.name} - Free Online ${tool.category} | DevLoom`
-  const description = `${tool.description} Fast, free, 100% private in-browser processing with zero server uploads or registration.`
+  const description = tool.slug === "website-showcase-studio"
+    ? `${tool.description} Upload screenshots, preview scenes, and export 1080p video in your browser. No signup required.`
+    : `${tool.description} Fast, free, 100% private in-browser processing with zero server uploads or registration.`
 
   return {
     title,
@@ -182,6 +185,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "image-compressor": ToolRenderer = <ImageCompressor />; break
     case "image-optimizer": ToolRenderer = <ImageOptimizer />; break
     case "image-resizer": ToolRenderer = <ImageResizer />; break
+    case "website-showcase-studio": ToolRenderer = <WebsiteShowcaseStudio />; break
     default:
       ToolRenderer = (
         <div className="p-12 text-center border border-dashed rounded-xl bg-muted/30">
@@ -191,7 +195,21 @@ export default async function ToolPage({ params }: ToolPageProps) {
       )
   }
 
-  const faqItems = [
+  const isShowcase = tool.slug === "website-showcase-studio"
+  const faqItems = isShowcase ? [
+    {
+      question: "How do I create a website showcase video?",
+      answer: "Upload a full-page PNG, JPG, or WebP screenshot, enter your website address, and choose Laptop or Browser. Adjust duration, scroll depth, and audio, then preview or create your video. The included QPET example lets you try it immediately.",
+    },
+    {
+      question: "Are my screenshots and recordings uploaded?",
+      answer: "Screenshot uploads, animation, audio synthesis, and video recording run in your browser. Automatic URL capture sends the website address to DevLoom's server, which visits the public website in a fresh, logged-out Chromium browser and returns a screenshot.",
+    },
+    {
+      question: "Which video formats are supported?",
+      answer: "The studio exports 1920 × 1080 video using MP4 when your browser supports it, otherwise WebM. Use desktop Chrome or Edge and keep the tab visible until recording finishes. Videos are free to create with no account required.",
+    },
+  ] : [
     {
       question: `What is the ${tool.name} tool used for?`,
       answer: `The ${tool.name} is a free online utility designed to ${tool.description.toLowerCase()} It processes data fast and runs 100% inside your web browser.`,
@@ -287,15 +305,22 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <section className="p-8 rounded-2xl border bg-card/40 backdrop-blur-sm space-y-6">
           <h2 className="text-2xl font-bold tracking-tight">How to Use {tool.name}</h2>
           <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
+            {isShowcase ? <>
+              <li>Upload a full-page screenshot, or select Use QPET example to try the included sample.</li>
+              <li>Enter the website address and choose a laptop or browser presentation.</li>
+              <li>Set video length, scroll depth, and audio. Click a scene to inspect it or Preview to play the sequence.</li>
+              <li>Click Create video, keep this tab visible, and download the finished MP4 or WebM recording.</li>
+            </> : <>
             <li>Select or input your source files/data into the editor workspace above.</li>
             <li>Customize configuration settings, target formats, quality levels, or parameters.</li>
             <li>Inspect instant live previews, comparisons, or validated outputs.</li>
             <li>Click the download or copy button to export your final processed results.</li>
+            </>}
           </ol>
 
           <h3 className="text-xl font-semibold tracking-tight pt-4 border-t">Why Use DevLoom's {tool.name}?</h3>
           <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground">
-            <li><strong>100% Client-Side Privacy:</strong> Zero server uploads. Your data stays on your machine.</li>
+            <li><strong>{isShowcase ? "Private Screenshot Workflow:" : "100% Client-Side Privacy:"}</strong> {isShowcase ? "Uploaded screenshots and exported videos stay in your browser. Automatic URL capture visits the public website on DevLoom's server." : "Zero server uploads. Your data stays on your machine."}</li>
             <li><strong>Instant Performance:</strong> Powered by modern Web APIs and WebAssembly.</li>
             <li><strong>Zero Cost:</strong> Forever free, no subscriptions, and no hidden limits.</li>
           </ul>

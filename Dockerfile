@@ -1,8 +1,7 @@
-FROM node:20-alpine AS base
+FROM node:20-bookworm-slim AS base
 
 # 1. Install dependencies only when needed
 FROM base AS deps
-RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -24,9 +23,19 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+ENV SHOWCASE_CAPTURE_ENABLED=1
+ENV SHOWCASE_CAPTURE_ALLOW_REMOTE=1
+
+# Install the browser version matching package-lock.json, plus its Debian
+# libraries. Use a shared path so the non-root runtime user can launch it.
+COPY --from=deps /app/node_modules/playwright /tmp/showcase-install/node_modules/playwright
+COPY --from=deps /app/node_modules/playwright-core /tmp/showcase-install/node_modules/playwright-core
+RUN node /tmp/showcase-install/node_modules/playwright/cli.js install --with-deps chromium \
+    && rm -rf /tmp/showcase-install /var/lib/apt/lists/*
 
 RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+RUN adduser --system --uid 1001 --ingroup nodejs --no-create-home nextjs
 
 COPY --from=builder /app/public ./public
 
