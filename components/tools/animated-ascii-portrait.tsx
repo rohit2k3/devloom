@@ -276,7 +276,12 @@ export function AnimatedAsciiPortrait({
       let g = grey + (G - grey) * sat
       let b = grey + (B - grey) * sat
       const m = Math.max(r, g, b, 1)
-      const value = currentTheme === "dark" ? 120 + ink * 135 : 110 - ink * 100
+      const value =
+        currentTheme === "dark"
+          ? sim.stage.w < 640
+            ? 150 + ink * 105
+            : 120 + ink * 135
+          : 110 - ink * 100
       r = clamp((r / m) * value, 0, 255) | 0
       g = clamp((g / m) * value, 0, 255) | 0
       b = clamp((b / m) * value, 0, 255) | 0
@@ -328,9 +333,11 @@ export function AnimatedAsciiPortrait({
     const portraitH =
       W >= H
         ? sim.stage.h * (imgAspect > 1 ? 1.0 : 1.1)
-        : Math.min(sim.stage.h * 0.9, (sim.stage.w * 0.96) / imgAspect)
+        : Math.min(sim.stage.h * 0.94, (sim.stage.w * 0.96) / imgAspect)
 
-    const rows = clamp(Math.round(portraitH / sim.charSize), 40, 130)
+    const effectiveCharSize =
+      W < 640 ? Math.min(sim.charSize, Math.max(5.2, portraitH / 72)) : sim.charSize
+    const rows = clamp(Math.round(portraitH / effectiveCharSize), 48, 130)
     const cols = Math.max(1, Math.round((rows * imgAspect) / CHAR_ASPECT))
     const cellH = portraitH / rows
     const cellW = cellH * CHAR_ASPECT
@@ -534,8 +541,10 @@ export function AnimatedAsciiPortrait({
       if (!k.hand) k.lum = clamp((k.lum - lo) / (hi - lo || 1), 0, 1)
     }
 
-    // Feather edge
-    const FEATHER = Math.max(1, Math.round(60 / cellH))
+    // Feather edge (scaled proportionally so small mobile portraits don't over-fade)
+    const minPortraitDim = Math.min(cols * cellW, rows * cellH)
+    const featherPx = Math.min(60, minPortraitDim * 0.08)
+    const FEATHER = Math.max(1, Math.round(featherPx / cellH))
     const dist = new Float32Array(cols * rows).fill(FEATHER)
     const queue: number[] = []
     for (let r = 0; r < rows; r++) {
@@ -1014,9 +1023,11 @@ export function AnimatedAsciiPortrait({
       const S = sim.stage
       const cx = S.x + S.w / 2
       const cy = S.y + S.h / 2
-      const vig = ctx.createRadialGradient(cx, cy, S.h * 0.45, cx, cy, S.w * 0.66)
+      const innerR = Math.min(S.w, S.h) * 0.35
+      const outerR = Math.hypot(S.w, S.h) * 0.58
+      const vig = ctx.createRadialGradient(cx, cy, innerR, cx, cy, outerR)
       vig.addColorStop(0, "rgba(0,0,0,0)")
-      vig.addColorStop(1, dark ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.25)")
+      vig.addColorStop(1, dark ? "rgba(0,0,0,0.55)" : "rgba(0,0,0,0.22)")
       ctx.fillStyle = vig
       ctx.fillRect(S.x, S.y, S.w, S.h)
 
@@ -1242,6 +1253,27 @@ export function AnimatedAsciiPortrait({
       }
       ctx.globalAlpha = 1
 
+      if (sim.calibPts !== null && sim.image) {
+        ctx.save()
+        ctx.globalAlpha = 0.25
+        ctx.drawImage(sim.image, sim.offsetX, sim.offsetY, sim.cols * sim.cellW, sim.rows * sim.cellH)
+        ctx.globalAlpha = 1
+        ctx.strokeStyle = "#22c55e"
+        ctx.fillStyle = "#22c55e"
+        ctx.lineWidth = 2
+        for (const [pxFrac, pyFrac] of sim.calibPts) {
+          const cx = sim.offsetX + pxFrac * sim.cols * sim.cellW
+          const cy = sim.offsetY + pyFrac * sim.rows * sim.cellH
+          ctx.beginPath()
+          ctx.arc(cx, cy, 6, 0, Math.PI * 2)
+          ctx.stroke()
+          ctx.beginPath()
+          ctx.arc(cx, cy, 2, 0, Math.PI * 2)
+          ctx.fill()
+        }
+        ctx.restore()
+      }
+
       if (sim.debug && sim.image) {
         ctx.globalAlpha = 0.4
         ctx.drawImage(sim.image, sim.offsetX, sim.offsetY, sim.cols * sim.cellW, sim.rows * sim.cellH)
@@ -1412,10 +1444,10 @@ export function AnimatedAsciiPortrait({
       className={cn(
         "relative w-full overflow-hidden select-none transition-colors",
         standalone
-          ? "fixed inset-0 h-screen w-screen"
+          ? "fixed inset-0 h-dvh w-screen"
           : isFullscreen
             ? "h-screen w-screen"
-            : "h-[580px] md:h-[660px]",
+            : "h-[480px] sm:h-[580px] md:h-[660px]",
         portraitTheme === "dark" ? "bg-[#050506] text-[#e9e9e9]" : "bg-[#f2f2f2] text-[#1a1a1a]"
       )}
     >
