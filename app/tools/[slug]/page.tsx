@@ -44,6 +44,7 @@ import { DeviceMockupGenerator } from "@/components/tools/device-mockup-generato
 import { ImageCompressor } from "@/components/tools/image-compressor"
 import { ImageOptimizer } from "@/components/tools/image-optimizer"
 import { ImageResizer } from "@/components/tools/image-resizer"
+import { AnimatedAsciiPortrait } from "@/components/tools/animated-ascii-portrait"
 import { WebsiteShowcaseStudio } from "@/components/tools/website-showcase-studio"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
@@ -185,6 +186,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
     case "image-compressor": ToolRenderer = <ImageCompressor />; break
     case "image-optimizer": ToolRenderer = <ImageOptimizer />; break
     case "image-resizer": ToolRenderer = <ImageResizer />; break
+    case "animated-ascii-portrait": ToolRenderer = <AnimatedAsciiPortrait />; break
     case "website-showcase-studio": ToolRenderer = <WebsiteShowcaseStudio />; break
     default:
       ToolRenderer = (
