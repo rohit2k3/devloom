@@ -210,6 +210,7 @@ export function AnimatedAsciiPortrait({
 
   const [hasImage, setHasImage] = useState(false)
   const [portraitTheme, setPortraitTheme] = useState<"dark" | "paper">("dark")
+  const [renderMode, setRenderMode] = useState<"dots" | "ascii">("dots")
   const [charSize, setCharSize] = useState(9.5)
   const [debug, setDebug] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
@@ -224,6 +225,7 @@ export function AnimatedAsciiPortrait({
     image: null as HTMLImageElement | null,
     settings: { ...DEFAULT_SETTINGS } as PortraitSettings,
     theme: "dark" as "dark" | "paper",
+    renderMode: "dots" as "dots" | "ascii",
     charSize: 9.5,
     debug: false,
     cells: [] as Cell[],
@@ -982,11 +984,18 @@ export function AnimatedAsciiPortrait({
           const level = v * (0.35 + beam * 0.9)
           if (level < 0.26) continue
           ctx.globalAlpha = fade * clamp((level - 0.26) * (dark ? 0.9 : 0.6), 0, 0.45)
-          ctx.fillText(
-            BG_RAMP[clamp(Math.floor(level * BG_RAMP.length), 1, BG_RAMP.length - 1)],
-            S.x + c * sim.bg.w,
-            S.y + r * sim.bg.h
-          )
+          if (sim.renderMode === "dots") {
+            const bgDotR = Math.max(0.7, sim.bg.w * 0.28 * level)
+            ctx.beginPath()
+            ctx.arc(S.x + (c + 0.5) * sim.bg.w, S.y + (r + 0.5) * sim.bg.h, bgDotR, 0, Math.PI * 2)
+            ctx.fill()
+          } else {
+            ctx.fillText(
+              BG_RAMP[clamp(Math.floor(level * BG_RAMP.length), 1, BG_RAMP.length - 1)],
+              S.x + c * sim.bg.w,
+              S.y + r * sim.bg.h
+            )
+          }
         }
       }
       ctx.globalAlpha = 1
@@ -1139,8 +1148,12 @@ export function AnimatedAsciiPortrait({
         return { x, y, age: t - rp.t }
       })
 
-      ctx.font = `bold ${sim.cellH * 1.1}px ${FONT}`
-      ctx.textBaseline = "top"
+      const isDots = sim.renderMode === "dots"
+      const maxDotR = sim.cellW * 0.62
+      if (!isDots) {
+        ctx.font = `bold ${sim.cellH * 1.1}px ${FONT}`
+        ctx.textBaseline = "top"
+      }
       let lastStyle = ""
       const glowing: (string | number)[] = []
 
@@ -1148,11 +1161,16 @@ export function AnimatedAsciiPortrait({
         const p = (t - cell.delay) / 0.7
         if (p <= 0) continue
         let ch = cell.ch
+        let ink = cell.ink
         let color = cell.color
         let alpha = cell.fade
         if (p < 1) {
           alpha *= p
-          ch = SCRAMBLE[Math.floor(t * 30 + cell.seed * 100) % SCRAMBLE.length]
+          if (isDots) {
+            ink = clamp(ink * (0.35 + 0.65 * hash(cell.c, cell.r, Math.floor(t * 24))), 0.1, 1)
+          } else {
+            ch = SCRAMBLE[Math.floor(t * 30 + cell.seed * 100) % SCRAMBLE.length]
+          }
         }
 
         let x = sim.offsetX + cell.c * sim.cellW
@@ -1176,9 +1194,13 @@ export function AnimatedAsciiPortrait({
         if (cell.finger !== undefined && p >= 1 && cell.along !== undefined) {
           if (cell.crease) {
             ch = ":"
+            ink *= 0.35
             alpha *= 0.5
           } else {
-            if (cell.core) ch = "@"
+            if (cell.core) {
+              ch = "@"
+              ink = Math.max(ink, 0.9)
+            }
             const wave = (t * 0.7 - cell.finger * 0.18) % 2.5
             const glint = 1 - Math.abs(wave * 1.6 - cell.along) * 4
             glow = Math.max(glow, cell.core ? 0.25 : 0.1, glint > 0 ? glint * 0.9 : 0)
@@ -1190,14 +1212,17 @@ export function AnimatedAsciiPortrait({
             sim.grid[cell.r - Math.round(sim.gaze.y)]?.[cell.c - Math.round(sim.gaze.x * 2)]
           if (src && src.eye && Math.abs(cell.eye.u) < 0.85) {
             ch = src.ch
+            ink = src.ink
             color = src.color
           }
           const lidLine = -1 + 2.2 * blink
           if (cell.eye.v < lidLine - 0.35 && cell.eye.lid) {
             ch = cell.eye.lid.ch
+            ink = cell.eye.lid.ink
             color = cell.eye.lid.color
           } else if (cell.eye.v < lidLine + 0.35 && blink > 0.05) {
             ch = "-"
+            ink = 0.75
             color = dark ? "#2a2a2a" : "#111"
           }
         }
@@ -1235,21 +1260,50 @@ export function AnimatedAsciiPortrait({
           glow = Math.max(glow, 0.6)
         }
 
-        if (ch === " ") continue
-        const styleKey = `${color}|${alpha}`
-        if (styleKey !== lastStyle) {
-          ctx.fillStyle = color
-          ctx.globalAlpha = alpha
-          lastStyle = styleKey
+        if (isDots) {
+          if (ink <= 0.04) continue
+          const styleKey = `${color}|${alpha}`
+          if (styleKey !== lastStyle) {
+            ctx.fillStyle = color
+            ctx.globalAlpha = alpha
+            lastStyle = styleKey
+          }
+          const dotR = Math.max(0.65, maxDotR * (0.2 + 0.8 * Math.sqrt(ink)))
+          const dotX = x + sim.cellW * 0.5
+          const dotY = y + sim.cellH * 0.5
+          ctx.beginPath()
+          ctx.arc(dotX, dotY, dotR, 0, Math.PI * 2)
+          ctx.fill()
+          if (glow > 0.03) glowing.push(dotX, dotY, dotR * 1.15, glow * cell.fade)
+        } else {
+          if (ch === " ") continue
+          const styleKey = `${color}|${alpha}`
+          if (styleKey !== lastStyle) {
+            ctx.fillStyle = color
+            ctx.globalAlpha = alpha
+            lastStyle = styleKey
+          }
+          ctx.fillText(ch, x, y)
+          if (glow > 0.03) glowing.push(ch, x, y, glow * cell.fade)
         }
-        ctx.fillText(ch, x, y)
-        if (glow > 0.03) glowing.push(ch, x, y, glow * cell.fade)
       }
 
       ctx.fillStyle = dark ? "#ffffff" : "#000000"
       for (let i = 0; i < glowing.length; i += 4) {
         ctx.globalAlpha = Math.min(1, (glowing[i + 3] as number) * 0.8)
-        ctx.fillText(glowing[i] as string, glowing[i + 1] as number, glowing[i + 2] as number)
+        if (isDots) {
+          ctx.beginPath()
+          ctx.arc(
+            glowing[i] as number,
+            glowing[i + 1] as number,
+            glowing[i + 2] as number,
+            0,
+            Math.PI * 2
+          )
+          ctx.fill()
+        } else {
+          ctx.fillText(glowing[i] as string, glowing[i + 1] as number, glowing[i + 2] as number)
+        }
       }
       ctx.globalAlpha = 1
 
@@ -1652,7 +1706,28 @@ export function AnimatedAsciiPortrait({
           )}
         >
           <div className="flex items-center justify-between">
-            <span>Character Size</span>
+            <span>Style</span>
+            <div className="inline-flex rounded-lg border border-current/20 p-0.5">
+              {(["dots", "ascii"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    setRenderMode(m)
+                    simRef.current.renderMode = m
+                  }}
+                  className={cn(
+                    "px-2 py-0.5 rounded-md text-[11px] capitalize cursor-pointer transition-colors",
+                    renderMode === m ? "bg-current/20 font-semibold" : "opacity-65 hover:opacity-100"
+                  )}
+                >
+                  {m === "dots" ? "Dots" : "ASCII"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <span>Dot / Grid Size</span>
             <span className="opacity-70">{charSize}px</span>
           </div>
           <input
@@ -1665,7 +1740,7 @@ export function AnimatedAsciiPortrait({
             className="w-full accent-primary cursor-pointer"
           />
           <p className="text-[11px] opacity-65">
-            Smaller = higher ASCII detail. Shortcuts: C calibrate, T theme, R replay, D debug, S save.
+            Smaller = higher detail. Shortcuts: C calibrate, T theme, R replay, D debug, S save.
           </p>
         </div>
       )}
