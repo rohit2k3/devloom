@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { getToolBySlug, getToolsByCategory, tools } from "@/data/tools"
 import { Metadata } from "next"
+import { createElement, type ComponentType } from "react"
 
 // Import Tool Components
 import { JsonFormatter } from "@/components/tools/json-formatter"
@@ -48,10 +49,19 @@ import { AnimatedAsciiPortrait } from "@/components/tools/animated-ascii-portrai
 import { WebsiteShowcaseStudio } from "@/components/tools/website-showcase-studio"
 import Link from "next/link"
 import * as LucideIcons from "lucide-react"
+import { ChevronRight } from "lucide-react"
 import { FAQSection } from "@/components/ui/faq-section"
 
 interface ToolPageProps {
   params: Promise<{ slug: string }>
+}
+
+type IconComponent = ComponentType<{ className?: string }>
+const iconRegistry = LucideIcons as unknown as Record<string, IconComponent>
+
+function DynamicToolIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = iconRegistry[name] || LucideIcons.Wrench
+  return createElement(Icon, { className })
 }
 
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
@@ -115,19 +125,24 @@ export function generateStaticParams() {
 }
 
 function RelatedToolCard({ tool }: { tool: typeof tools[0] }) {
-  const Icon = (LucideIcons as any)[tool.icon] || LucideIcons.Wrench
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group block rounded-xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-primary/50"
+      className="group flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition-colors hover:border-emerald-600/40 dark:hover:border-emerald-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="flex items-center gap-3 mb-2">
-        <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-          <Icon className="h-4 w-4" />
+      <div>
+        <div className="flex items-center gap-3 mb-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground group-hover:bg-emerald-600/10 group-hover:text-emerald-600 dark:group-hover:bg-emerald-400/10 dark:group-hover:text-emerald-400 transition-colors">
+            <DynamicToolIcon name={tool.icon} className="h-4 w-4" />
+          </div>
+          <h3 className="font-semibold text-sm text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            {tool.name}
+          </h3>
         </div>
-        <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">{tool.name}</h3>
+        <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+          {tool.description}
+        </p>
       </div>
-      <p className="text-xs text-muted-foreground line-clamp-2">{tool.description}</p>
     </Link>
   )
 }
@@ -269,7 +284,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   }
 
   return (
-    <article className="flex-1 py-12 px-4 md:px-8">
+    <article className="flex-1 py-8 sm:py-10 px-4 md:px-8">
       {/* Structured Data Scripts */}
       <script
         type="application/ld+json"
@@ -284,48 +299,119 @@ export default async function ToolPage({ params }: ToolPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
       />
 
-      <div className="container max-w-5xl mx-auto space-y-12">
-        {/* Header */}
-        <header className="space-y-3">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-            <span>/</span>
-            <Link href={`/categories/${categorySlug}`} className="hover:text-foreground transition-colors">{tool.category}</Link>
-            <span>/</span>
+      <div className="container max-w-7xl mx-auto space-y-10">
+        {/* Compact Tool Header */}
+        <header className="space-y-4">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+            <Link href="/" className="hover:text-foreground transition-colors">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+            <Link
+              href={`/categories/${categorySlug}`}
+              className="hover:text-foreground transition-colors"
+            >
+              {tool.category}
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
             <span className="text-foreground font-medium">{tool.name}</span>
           </nav>
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight">{tool.name}</h1>
-          <p className="text-xl text-muted-foreground">{tool.description}</p>
+
+          <div className="flex items-start gap-3.5">
+            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-600/20 bg-emerald-600/10 text-emerald-600 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-400">
+              <DynamicToolIcon name={tool.icon} className="h-5 w-5" />
+            </span>
+            <div className="space-y-1.5 min-w-0">
+              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
+                {tool.name}
+              </h1>
+              <p className="text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
+                {tool.description}
+              </p>
+            </div>
+          </div>
         </header>
 
         {/* Tool Workspace */}
-        <main className="rounded-2xl border bg-card text-card-foreground shadow-sm overflow-hidden">
+        <section
+          aria-label={`${tool.name} workspace`}
+          className="rounded-xl border border-border bg-card text-card-foreground shadow-sm overflow-hidden"
+        >
           {ToolRenderer}
-        </main>
+        </section>
 
-        {/* SEO Guide & User Features */}
-        <section className="p-8 rounded-2xl border bg-card/40 backdrop-blur-sm space-y-6">
-          <h2 className="text-2xl font-bold tracking-tight">How to Use {tool.name}</h2>
-          <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-            {isShowcase ? <>
-              <li>Upload a full-page screenshot, or select Use DevLoom example to try the included sample.</li>
-              <li>Enter the website address and choose a template from the gallery, including laptop, browser, monitor, and tablet designs.</li>
-              <li>Set video length, scroll depth, and audio. Click a scene to inspect it or Preview to play the sequence.</li>
-              <li>Click Create video, keep this tab visible, and download the finished MP4 or WebM recording.</li>
-            </> : <>
-            <li>Select or input your source files/data into the editor workspace above.</li>
-            <li>Customize configuration settings, target formats, quality levels, or parameters.</li>
-            <li>Inspect instant live previews, comparisons, or validated outputs.</li>
-            <li>Click the download or copy button to export your final processed results.</li>
-            </>}
-          </ol>
+        {/* Usage Guide & Highlights */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 border-t border-border">
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+              How to use {tool.name}
+            </h2>
+            <ol className="space-y-3 text-sm text-muted-foreground max-w-[68ch] leading-relaxed">
+              {isShowcase ? (
+                <>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">1</span>
+                    <span>Upload a full-page screenshot, or select Use DevLoom example to try the included sample.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">2</span>
+                    <span>Enter the website address and choose a template from the gallery, including laptop, browser, monitor, and tablet designs.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">3</span>
+                    <span>Set video length, scroll depth, and audio. Click a scene to inspect it or Preview to play the sequence.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">4</span>
+                    <span>Click Create video, keep this tab visible, and download the finished MP4 or WebM recording.</span>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">1</span>
+                    <span>Select or paste your source files or data into the workspace above.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">2</span>
+                    <span>Adjust any formatting, target format, or validation options you need.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">3</span>
+                    <span>Inspect the live output, diff, or validation result directly in your browser.</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-xs font-semibold text-foreground">4</span>
+                    <span>Copy or download the processed result when ready.</span>
+                  </li>
+                </>
+              )}
+            </ol>
+          </div>
 
-          <h3 className="text-xl font-semibold tracking-tight pt-4 border-t">Why Use DevLoom's {tool.name}?</h3>
-          <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground">
-            <li><strong>{isShowcase ? "Private Screenshot Workflow:" : "100% Client-Side Privacy:"}</strong> {isShowcase ? "Uploaded screenshots and exported videos stay in your browser. Automatic URL capture visits the public website on DevLoom's server." : "Zero server uploads. Your data stays on your machine."}</li>
-            <li><strong>Instant Performance:</strong> Powered by modern Web APIs and WebAssembly.</li>
-            <li><strong>Zero Cost:</strong> Forever free, no subscriptions, and no hidden limits.</li>
-          </ul>
+          <div className="lg:col-span-5 rounded-xl border border-border bg-muted/30 p-6 space-y-4 h-fit">
+            <h3 className="text-base font-semibold tracking-tight text-foreground">
+              Why use DevLoom&apos;s {tool.name}
+            </h3>
+            <ul className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+              <li>
+                <strong className="font-medium text-foreground">
+                  {isShowcase ? "Private screenshot workflow: " : "Client-side privacy: "}
+                </strong>
+                {isShowcase
+                  ? "Uploaded screenshots and exported videos stay in your browser. Automatic URL capture visits the public website on DevLoom's server."
+                  : "Zero server uploads. Your data stays on your machine."}
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">Instant execution: </strong>
+                Powered by browser-native Web APIs and WebAssembly.
+              </li>
+              <li>
+                <strong className="font-medium text-foreground">No account required: </strong>
+                Free to use with no sign-up walls or usage limits.
+              </li>
+            </ul>
+          </div>
         </section>
 
         {/* FAQ Section */}
@@ -335,8 +421,18 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
         {/* Related Tools */}
         {relatedTools.length > 0 && (
-          <nav aria-label="Related tools" className="space-y-6 pt-12 border-t">
-            <h2 className="text-2xl font-bold">More {tool.category}</h2>
+          <nav aria-label="Related tools" className="space-y-5 pt-10 border-t border-border">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                More {tool.category}
+              </h2>
+              <Link
+                href={`/categories/${categorySlug}`}
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >
+                View all
+              </Link>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {relatedTools.map((relatedTool) => (
                 <RelatedToolCard key={relatedTool.slug} tool={relatedTool} />
